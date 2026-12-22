@@ -8,6 +8,7 @@ import shutil
 import stat
 import subprocess
 import tempfile
+from urllib.request import urlopen
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
@@ -25,14 +26,16 @@ def download(record, cache):
             if url.startswith("https://mirrors.kodi.tv/addons/"):
                 urls.append(url.replace("https://mirrors.kodi.tv/addons/",
                                         "https://mirrors.sau.edu.cn/kodi/addons/"))
+            errors = []
             for source in urls:
-                result = subprocess.run(["curl", "-fsSL", "--retry", "1",
-                                         "--connect-timeout", "10", "--max-time", "900",
-                                         "-o", str(temp), source], check=False)
-                if result.returncode == 0:
+                try:
+                    with urlopen(source, timeout=45) as response, temp.open("wb") as output:
+                        shutil.copyfileobj(response, output)
                     break
+                except OSError as error:
+                    errors.append(f"{source}: {error}")
             else:
-                raise ValueError(f"Could not download {name}")
+                raise ValueError(f"Could not download {name}: {'; '.join(errors)}")
             verify_sha256(temp, record["sha256"])
             temp.replace(archive)
     else:
