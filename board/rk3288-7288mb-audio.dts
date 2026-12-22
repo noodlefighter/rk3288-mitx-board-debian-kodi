@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+#include "rk3288-7288mb-hdmi.dts"
+
+/ {
+    model = "RK3288 7288MB Debian WM8960 HP MIC test";
+    sound_wm8960: sound-wm8960 {
+        compatible = "simple-audio-card";
+        simple-audio-card,name = "RK3288-WM8960";
+        simple-audio-card,format = "i2s";
+        simple-audio-card,bitclock-master = <&wm8960_cpu>;
+        simple-audio-card,frame-master = <&wm8960_cpu>;
+        /* Initial verified target: 48 kHz, MCLK = 256 * Fs. */
+        simple-audio-card,mclk-fs = <256>;
+        simple-audio-card,widgets = "Headphone", "HP",
+                                    "Microphone", "MICIN",
+                                    "Speaker", "Speaker";
+        simple-audio-card,routing = "HP", "HP_L", "HP", "HP_R",
+                                    "LINPUT1", "MICIN",
+                                    "RINPUT1", "MICIN",
+                                    "MICIN", "MICB",
+                                    "Speaker", "SPK_LP", "Speaker", "SPK_LN",
+                                    "Speaker", "SPK_RP", "Speaker", "SPK_RN";
+        simple-audio-card,pin-switches = "HP", "MICIN", "Speaker";
+        wm8960_cpu: simple-audio-card,cpu {
+            sound-dai = <&i2s>;
+            clocks = <&cru SCLK_I2S0>;
+            system-clock-frequency = <12288000>;
+            system-clock-fixed;
+        };
+        simple-audio-card,codec {
+            sound-dai = <&wm8960>;
+            clocks = <&cru SCLK_I2S0_OUT>;
+            system-clock-frequency = <12288000>;
+            system-clock-fixed;
+        };
+    };
+};
+
+&i2c2 {
+    status = "okay";
+    clock-frequency = <100000>;
+    /* Bus, address and I2S mapping come from this board's original DTB.
+     * Its live tinymix used LINPUT1/RINPUT1. Physical jack/channel mapping
+     * is pending analog loopback; no J505 mapping is inferred here.
+     * Actual supply rails are unknown; do not invent regulator links.
+     */
+    wm8960: codec@1a {
+        compatible = "wlf,wm8960";
+        reg = <0x1a>;
+        #sound-dai-cells = <0>;
+        clocks = <&cru SCLK_I2S0_OUT>;
+        clock-names = "mclk";
+        assigned-clocks = <&cru SCLK_I2S0>, <&cru SCLK_I2S0_OUT>;
+        assigned-clock-rates = <12288000>, <12288000>;
+    };
+};
+
+&i2s {
+    status = "okay";
+    rockchip,playback-channels = <2>;
+    rockchip,capture-channels = <2>;
+    assigned-clocks = <&cru SCLK_I2S0>, <&cru SCLK_I2S0_OUT>;
+    assigned-clock-rates = <12288000>, <12288000>;
+};

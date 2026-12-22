@@ -1,0 +1,40 @@
+#!/bin/sh
+# Run on a test Linux system. No writes, no package installs, no network tests.
+set -u
+export LC_ALL=C
+section() { printf '\n--- %s ---\n' "$1"; }
+probe() {
+    if command -v "$1" >/dev/null 2>&1; then "$@" 2>&1 || printf 'Check failed: %s\n' "$1"
+    else printf 'Unavailable: %s\n' "$1"; fi
+}
+section 'Platform'
+uname -rm
+for node in model compatible; do
+    file=/proc/device-tree/$node
+    if [ -r "$file" ]; then tr '\000' '\n' <"$file"; fi
+done
+section 'Kernel (m = module, y = built in)'
+config=/boot/config-$(uname -r)
+if [ -r "$config" ]; then cat "$config"
+elif [ -r /proc/config.gz ]; then zcat /proc/config.gz
+else echo 'Config unavailable'; fi |
+grep -E 'Config unavailable|CONFIG_(DRM_ROCKCHIP|ROCKCHIP_VOP|ROCKCHIP_DW_HDMI|DRM_PANFROST|ROCKCHIP_IOMMU|DWMAC_ROCKCHIP|VIDEO_HANTRO|SND_SOC_WM8960|MFD_RK8XX_I2C|REGULATOR_RK808|MMC_DW_ROCKCHIP)(=| )'
+section 'DRM and video'
+ls -d /dev/dri/* /dev/video* 2>/dev/null
+for f in /sys/class/drm/card*-*/status; do
+    [ -r "$f" ] || continue
+    printf '%s: ' "$f"; cat "$f"; head -5 "${f%/*}/modes"
+done
+if [ -n "${DISPLAY:-}" ]; then probe glxinfo -B; else echo 'Run inside Xorg to check GL renderer'; fi
+probe v4l2-ctl --list-devices
+section 'Network'
+for net in /sys/class/net/*; do
+    [ -e "$net/device" ] || continue
+    printf '%s: ' "${net##*/}"; cat "$net/operstate"
+    if [ "$(cat "$net/operstate")" = up ]; then cat "$net/speed" "$net/duplex" 2>/dev/null; fi
+done
+section 'USB, storage, sound, RDP'
+probe lsusb -t
+probe lsblk -o NAME,SIZE,RO,TYPE
+probe aplay -l
+probe xfreerdp3 /version

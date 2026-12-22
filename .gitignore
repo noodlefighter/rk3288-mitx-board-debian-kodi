@@ -1,0 +1,8 @@
+/cache/*
+/build/*
+/output/*
+!/.gitignore
+__pycache__/
+/hardware-tests/
+/local-backups/
+/audio/references/

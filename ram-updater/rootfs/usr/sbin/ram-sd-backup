@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+set -o pipefail
+ram-sd-guard
+mkdir -p /run/transfer
+[ ! -e /run/transfer/before-desktop.img.zst ]
+echo BACKUP_FIRST_4_GIB_START
+dd if=/dev/mmcblk0 bs=4M count=1024 iflag=direct,fullblock | zstd -1 -c > /run/transfer/before-desktop.img.zst &
+backup_pid=$!
+while kill -0 "$backup_pid" 2>/dev/null; do
+    sleep 20
+    echo "BACKUP_COMPRESSED_BYTES=$(stat -c %s /run/transfer/before-desktop.img.zst)"
+done
+wait "$backup_pid"
+ram-upload /run/transfer/before-desktop.img.zst before-desktop.img.zst
+sha256sum /run/transfer/before-desktop.img.zst > /run/backup.uploaded
+echo BACKUP_UPLOAD_COMPLETE

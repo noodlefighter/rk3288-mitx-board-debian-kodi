@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/* Keep the tested display, USB VBUS and WM8960 profile for a CPU-rendered
+ * lightweight desktop. GPU bring-up remains an independent profile.
+ */
+#include "rk3288-7288mb-audio.dts"
+/ { model = "RK3288 7288MB Debian LXDE desktop"; };
+
+/* Debian 6.12.122 armmp: hardware hash self-tests time out on this board.
+ * Use the kernel software implementations until the engine is reliable.
+ */
+&crypto { status = "disabled"; };

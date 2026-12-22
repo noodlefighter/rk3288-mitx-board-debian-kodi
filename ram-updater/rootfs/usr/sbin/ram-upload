@@ -1,0 +1,19 @@
+#!/bin/sh
+# Binary HTTP POST using a bounded Content-Length; no data in shell variables.
+set -eu
+set -o pipefail
+file=${1:?Usage: ram-upload FILE NAME}
+name=${2:?Missing upload name}
+case "$name" in before-desktop.img.zst|desktop-screen.png|upload-probe.bin) ;; *) exit 2;; esac
+[ -f "$file" ]
+size=$(stat -c %s "$file")
+sha=$(sha256sum "$file" | cut -d' ' -f1)
+reply=/run/upload-reply.txt
+{
+    printf 'POST /upload/%s HTTP/1.0\r\nHost: 192.168.201.248\r\nContent-Length: %s\r\nX-Content-SHA256: %s\r\n\r\n' "$name" "$size" "$sha"
+    cat "$file"
+} | nc -w 20 192.168.201.248 8771 > "$reply"
+cat "$reply"
+grep -q '^HTTP/1.0 201' "$reply"
+grep -q "STORED_SHA256=$sha" "$reply"
+echo RAM_UPLOAD_PASS

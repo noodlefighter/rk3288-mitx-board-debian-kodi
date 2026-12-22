@@ -1,0 +1,6 @@
+[Match]
+OriginalName=eth*
+
+[Link]
+NamePolicy=keep kernel
+MACAddressPolicy=persistent

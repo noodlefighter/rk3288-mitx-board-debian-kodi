@@ -1,0 +1,64 @@
+--- a/gstv4l2codech264dec.c
++++ b/gstv4l2codech264dec.c
+@@ -396,6 +396,18 @@
+   gst_caps_unref (filter);
+   GST_DEBUG_OBJECT (self, "Peer supported formats: %" GST_PTR_FORMAT, caps);
+ 
++  /* The RK3288 YUYV postprocessor is limited to 1920x1088. The
++   * native NV12 decoder output can handle the full coded size. */
++  if (self->coded_width > 1920 || self->coded_height > 1088) {
++    GstCaps *native = gst_caps_from_string ("video/x-raw,format=NV12; "
++        "video/x-raw(memory:DMABuf),format=DMA_DRM,drm-format=NV12");
++    GstCaps *limited = gst_caps_intersect (caps, native);
++
++    gst_caps_unref (native);
++    gst_caps_unref (caps);
++    caps = limited;
++  }
++
+   if (!gst_v4l2_decoder_select_src_format (self->decoder, caps,
+           &self->vinfo_drm)) {
+     GST_ELEMENT_ERROR (self, CORE, NEGOTIATION,
+@@ -409,6 +421,13 @@
+   }
+   gst_caps_unref (caps);
+ 
++  if (self->vinfo_drm.vinfo.width < self->coded_width ||
++      self->vinfo_drm.vinfo.height < self->coded_height) {
++    GST_ELEMENT_ERROR (decoder, CORE, NEGOTIATION,
++        ("H264 capture buffers are smaller than the coded frame"), (NULL));
++    return FALSE;
++  }
++
+ done:
+   if (self->output_state)
+     gst_video_codec_state_unref (self->output_state);
+@@ -418,8 +437,11 @@
+       &self->vinfo_drm, self->display_width, self->display_height,
+       h264dec->input_state);
+ 
+-  if (self->interlaced)
++  if (self->interlaced) {
+     self->output_state->info.interlace_mode = GST_VIDEO_INTERLACE_MODE_MIXED;
++    gst_caps_set_simple (self->output_state->caps,
++        "interlace-mode", G_TYPE_STRING, "mixed", NULL);
++  }
+ 
+   if (GST_VIDEO_DECODER_CLASS (parent_class)->negotiate (decoder)) {
+     if (self->streaming)
+@@ -1153,6 +1175,15 @@
+   if (self->copy_frames)
+     gst_v4l2_codec_h264_dec_copy_output_buffer (self, frame);
+ 
++  GST_BUFFER_FLAGS (frame->output_buffer) |= picture->buffer_flags;
++  if (self->interlaced && (picture->field_pic_flag ||
++          picture->top_field_order_cnt != picture->bottom_field_order_cnt)) {
++    GST_BUFFER_FLAG_SET (frame->output_buffer, GST_VIDEO_BUFFER_FLAG_INTERLACED);
++    if (picture->top_field_order_cnt < picture->bottom_field_order_cnt ||
++        (picture->top_field_order_cnt == picture->bottom_field_order_cnt &&
++            picture->field == GST_H264_PICTURE_FIELD_TOP_FIELD))
++      GST_BUFFER_FLAG_SET (frame->output_buffer, GST_VIDEO_BUFFER_FLAG_TFF);
++  }
+   gst_h264_picture_unref (picture);
+ 
+   return gst_video_decoder_finish_frame (vdec, frame);

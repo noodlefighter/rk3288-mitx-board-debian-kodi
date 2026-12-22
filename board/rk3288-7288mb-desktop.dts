@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/dts-v1/;
+#include "rk3288-7288mb.dtsi"
+/ { model = "RK3288 7288MB Debian HDMI/Panfrost candidate"; };
+/* Stage 2: validate supplies/DDC/EDID before using this DTB. */
+&hdmi { status = "okay"; };
+&vopb { status = "okay"; };
+&vopb_mmu { status = "okay"; };
+&vopl { status = "okay"; };
+&vopl_mmu { status = "okay"; };
+&hdmi_in_vopl { status = "disabled"; };
+&gpu { mali-supply = <&vdd_gpu>; status = "okay"; };
+&gpu_opp_table {
+    /delete-node/ opp-400000000;
+    /delete-node/ opp-600000000;
+};

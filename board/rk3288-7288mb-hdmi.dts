@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/dts-v1/;
+#include "rk3288-7288mb.dtsi"
+/ {
+    model = "RK3288 7288MB Debian HDMI hardware test";
+    /* Board's vendor usb_control maps otg_drv_gpio to GPIO0_B4.
+     * Its legacy driver uses raw 1 for ON, ignoring the old polarity flag.
+     * Verified on this board: driving B4 high enumerates the attached disk.
+     */
+    vcc_otg_5v: usb-otg-5v {
+        compatible = "regulator-fixed";
+        regulator-name = "usb-otg-5v";
+        regulator-min-microvolt = <5000000>;
+        regulator-max-microvolt = <5000000>;
+        gpio = <&gpio0 RK_PB4 GPIO_ACTIVE_HIGH>;
+        enable-active-high;
+        regulator-boot-on;
+        /* Fixed Host Type-A must supply power even with no device attached. */
+        regulator-always-on;
+        pinctrl-names = "default";
+        pinctrl-0 = <&otg_vbus_enable>;
+    };
+};
+/* Display scanout test; GPU acceleration remains a separate validation. */
+&hdmi { status = "okay"; };
+&vopb { status = "okay"; };
+&vopb_mmu { status = "okay"; };
+&vopl { status = "okay"; };
+&vopl_mmu { status = "okay"; };
+&hdmi_in_vopl { status = "disabled"; };
+/* The fourth Type-A connector is wired to OTG; test it as a host here. */
+&usbphy0 { vbus-supply = <&vcc_otg_5v>; status = "okay"; };
+&usb_otg { dr_mode = "host"; status = "okay"; };
+&pinctrl {
+    usb-otg {
+        otg_vbus_enable: otg-vbus-enable {
+            rockchip,pins = <0 RK_PB4 RK_FUNC_GPIO &pcfg_pull_none>;
+        };
+    };
+};

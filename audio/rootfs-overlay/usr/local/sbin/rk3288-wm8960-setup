@@ -1,0 +1,41 @@
+#!/bin/bash
+# Reproducible, conservative HP/MIC test mixer. No analog bypass/feedback.
+set -euo pipefail
+card=RK3288WM8960
+for attempt in {1..20}; do
+    amixer -c "$card" info >/dev/null 2>&1 && break
+    sleep 0.5
+done
+amixer -c "$card" info >/dev/null
+setctl() { amixer -q -c "$card" cset "name=$1" "$2"; }
+setctl 'HP Switch' on
+setctl 'MICIN Switch' on
+setctl 'Speaker Switch' off
+setctl 'Headphone Playback Volume' 91,91
+setctl 'Headphone Playback ZC Switch' on,on
+setctl 'Playback Volume' 255,255
+setctl 'Speaker Playback Volume' 0,0
+setctl 'Left Output Mixer PCM Playback Switch' on
+setctl 'Right Output Mixer PCM Playback Switch' on
+setctl 'Left Output Mixer Boost Bypass Switch' off
+setctl 'Right Output Mixer Boost Bypass Switch' off
+setctl 'Left Output Mixer LINPUT3 Switch' off
+setctl 'Right Output Mixer RINPUT3 Switch' off
+setctl 'Mono Output Mixer Left Switch' off
+setctl 'Mono Output Mixer Right Switch' off
+setctl 'Capture Volume' 23,23
+setctl 'Capture Switch' on,on
+setctl 'ADC PCM Capture Volume' 195,195
+setctl 'Left Input Mixer Boost Switch' on
+setctl 'Right Input Mixer Boost Switch' on
+setctl 'Left Boost Mixer LINPUT1 Switch' on
+setctl 'Right Boost Mixer RINPUT1 Switch' on
+for pin in LINPUT2 LINPUT3; do setctl "Left Boost Mixer $pin Switch" off; done
+for pin in RINPUT2 RINPUT3; do setctl "Right Boost Mixer $pin Switch" off; done
+setctl 'Left Input Boost Mixer LINPUT1 Volume' 0
+setctl 'Right Input Boost Mixer RINPUT1 Volume' 0
+setctl 'ALC Function' Off
+setctl 'Noise Gate Switch' off
+setctl '3D Switch' off
+setctl 'ADC High Pass Filter Switch' off
+echo 'WM8960 HP/MIC mixer ready: 48 kHz stereo; HP -30 dB, capture PGA/ADC 0 dB, mic boost 0 dB.'

@@ -1,0 +1,3 @@
+# Explicit storage/PMIC modules are generated from the installed kernel.
+MODULES=list
+COMPRESS=gzip

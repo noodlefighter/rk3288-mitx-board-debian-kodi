@@ -1,0 +1,12 @@
+[Unit]
+Description=RK3288 WM8960 HP and MIC test mixer
+After=sound.target alsa-restore.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/rk3288-wm8960-setup
+RemainAfterExit=yes
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target

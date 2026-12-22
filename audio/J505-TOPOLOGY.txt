@@ -1,0 +1,190 @@
+HOST READ-ONLY AUDIT OF ORIGINAL FIRMWARE DTB/DTS
+checked_at=2026-12-20T16:40:10.704951+08:00
+DTB equals original resource entry, byte for byte
+resource_sector=3, bytes=102850
+DTB SHA256=2adc5e094a209f8e7e0ea3a11d2134eb5f52c5896e4552b4f1abe5899f4232c5
+DTS SHA256=df7dfb88fdaac26528703404d6a11efa56c03e688c28210af51ea032646af1c0
+
+Source DTS excerpts (original file line numbers):
+
+L133: 		gpio7@ff7e0000 {
+L134: 			compatible = "rockchip,gpio-bank";
+L135: 			reg = <0xff7e0000 0x100>;
+L136: 			interrupts = <0x00 0x58 0x04>;
+L137: 			clocks = <0x06 0x07>;
+L138: 			gpio-controller;
+L139: 			#gpio-cells = <0x02>;
+L140: 			interrupt-controller;
+L141: 			#interrupt-cells = <0x02>;
+L142: 			linux,phandle = <0xbc>;
+L143: 			phandle = <0xbc>;
+L144: 		};
+
+L4792: 	};
+L4793: 
+L4794: 	i2c@ff660000 {
+L4795: 		compatible = "rockchip,rk30-i2c";
+L4796: 		reg = <0xff660000 0x1000>;
+L4797: 		interrupts = <0x00 0x3d 0x04>;
+L4798: 		#address-cells = <0x01>;
+L4799: 		#size-cells = <0x00>;
+L4800: 		pinctrl-names = "default", "gpio";
+L4801: 		pinctrl-0 = <0xc0 0xc1>;
+L4802: 		pinctrl-1 = <0xc2>;
+L4803: 		gpios = <0x88 0x09 0x01 0x88 0x0a 0x01>;
+L4804: 		clocks = <0x7e 0x03>;
+L4805: 		rockchip,check-idle = <0x01>;
+L4806: 		status = "okay";
+L4807: 
+L4808: 		wm8960@1a {
+L4809: 			compatible = "wm8960";
+L4810: 			reg = <0x1a>;
+L4811: 			hp-det-gpio = <0xbc 0x09 0x01>;
+L4812: 			mp-det-gpio = <0xbc 0x07 0x00>;
+L4813: 			linux,phandle = <0x120>;
+L4814: 			phandle = <0x120>;
+L4815: 		};
+L4816: 	};
+
+L4833: 	i2c@ff160000 {
+L4834: 		compatible = "rockchip,rk30-i2c";
+L4835: 		reg = <0xff160000 0x1000>;
+L4836: 		interrupts = <0x00 0x40 0x04>;
+L4837: 		#address-cells = <0x01>;
+L4838: 		#size-cells = <0x00>;
+L4839: 		pinctrl-names = "default", "gpio";
+L4840: 		pinctrl-0 = <0xc6 0xc7>;
+L4841: 		pinctrl-1 = <0xc8>;
+L4842: 		gpios = <0xbc 0x11 0x01 0xbc 0x12 0x01>;
+L4843: 		clocks = <0x7f 0x0f>;
+L4844: 		rockchip,check-idle = <0x01>;
+L4845: 		status = "okay";
+L4846: 
+L4847: 		rtc@51 {
+L4848: 			compatible = "rtc,hym8563";
+L4849: 			reg = <0x51>;
+L4850: 			irq_gpio = <0x03 0x03 0x02>;
+L4851: 			status = "okay";
+L4852: 		};
+L4853: 
+L4854: 		rk1000_control@40 {
+L4855: 			compatible = "rockchip,rk1000_control";
+L4856: 			reg = <0x40>;
+L4857: 			gpio-reset = <0xbc 0x15 0x01>;
+L4858: 			#clocks = <0x1f 0x63>;
+L4859: 			#clock-names = "i2s_clk", "i2s_mclk";
+L4860: 			#pinctrl-names = "default";
+L4861: 			#pinctrl-0 = <0xc9>;
+L4862: 			status = "okay";
+L4863: 		};
+L4864: 
+L4865: 		rk1000_tve@42 {
+L4866: 			compatible = "rockchip,rk1000_tve";
+L4867: 			reg = <0x42>;
+L4868: 			rockchip,source = <0x00>;
+L4869: 			rockchip,prop = <0x01>;
+L4870: 			status = "okay";
+L4871: 		};
+L4872: 
+L4873: 		rk1000_codec@60 {
+L4874: 			compatible = "rockchip,rk1000_codec";
+L4875: 			reg = <0x60>;
+L4876: 			spk_ctl_io = <0xbc 0x05 0x01>;
+L4877: 			boot_depop = <0x01>;
+L4878: 			pa_enable_time = <0x1388>;
+L4879: 			status = "okay";
+L4880: 			linux,phandle = <0x11f>;
+L4881: 			phandle = <0x11f>;
+L4882: 		};
+L4883: 	};
+L4884: 
+L4885: 	i2c@ff170000 {
+
+L5047: 	rockchip-i2s@0xff890000 {
+L5048: 		compatible = "rockchip-i2s";
+L5049: 		reg = <0xff890000 0x10000>;
+L5050: 		i2s-id = <0x00>;
+L5051: 		clocks = <0x1f 0x63 0x7e 0x08>;
+L5052: 		clock-names = "i2s_clk", "i2s_mclk", "i2s_hclk";
+L5053: 		interrupts = <0x00 0x55 0x04>;
+L5054: 		dmas = <0xac 0x00 0xac 0x01>;
+L5055: 		dma-names = "tx", "rx";
+L5056: 		pinctrl-names = "default", "sleep";
+L5057: 		pinctrl-0 = <0xc9 0xd5 0xd6 0xd7 0xd8 0xd9 0xda 0xdb 0xdc>;
+L5058: 		pinctrl-1 = <0xdd>;
+L5059: 		linux,phandle = <0x11c>;
+L5060: 		phandle = <0x11c>;
+L5061: 	};
+
+L5757: 	codec-hdmi-i2s {
+L5758: 		compatible = "hdmi-i2s";
+L5759: 		linux,phandle = <0x11b>;
+L5760: 		phandle = <0x11b>;
+L5761: 	};
+L5762: 
+L5763: 	codec-hdmi-spdif {
+L5764: 		compatible = "hdmi-spdif";
+L5765: 		linux,phandle = <0x11d>;
+L5766: 		phandle = <0x11d>;
+L5767: 	};
+L5768: 
+L5769: 	rockchip-hdmi-i2s {
+L5770: 		status = "disabled";
+L5771: 		compatible = "rockchip-hdmi-i2s";
+L5772: 
+L5773: 		dais {
+L5774: 
+L5775: 			dai0 {
+L5776: 				audio-codec = <0x11b>;
+L5777: 				audio-controller = <0x11c>;
+L5778: 				format = "i2s";
+L5779: 			};
+L5780: 		};
+L5781: 	};
+L5782: 
+L5783: 	rockchip-spdif-card {
+L5784: 		compatible = "rockchip-spdif-card";
+L5785: 
+L5786: 		dais {
+L5787: 
+L5788: 			dai0 {
+L5789: 				audio-codec = <0x11d>;
+L5790: 				audio-controller = <0x11e>;
+L5791: 			};
+L5792: 		};
+L5793: 	};
+L5794: 
+L5795: 	rockchip-rk1000 {
+L5796: 		compatible = "rockchip-rk1000";
+L5797: 
+L5798: 		dais {
+L5799: 
+L5800: 			dai0 {
+L5801: 				audio-codec = <0x11f>;
+L5802: 				audio-controller = <0x11c>;
+L5803: 				format = "i2s";
+L5804: 			};
+L5805: 		};
+L5806: 	};
+L5807: 
+L5808: 	rockchip-wm8960 {
+L5809: 		compatible = "rockchip-wm8960";
+L5810: 
+L5811: 		dais {
+L5812: 
+L5813: 			dai0 {
+L5814: 				audio-codec = <0x120>;
+L5815: 				audio-controller = <0x11c>;
+L5816: 				format = "i2s";
+L5817: 			};
+L5818: 		};
+L5819: 	};
+
+Header name/signal token search: {"J505": [], "F_AUDIO": [], "LIN_L": [], "LIN_R": [], "HP_L": [], "HP_R": [], "MIC_DET": [], "HP_DET": []}
+
+Decoded headphone detect: GPIO7_B1 active-low
+Decoded microphone detect: GPIO7_A7 active-high
+
+Conclusion: RK3288 is the I2S controller here; original DT declares external codecs, not a built-in analogue codec. J505 analogue wiring is not described by this DT.
+J505 -> WM8960 physical routing remains UNCONFIRMED.
+Original RK1000 I2C -11 is preserved in uart-boot-capture.txt lines 697-698.

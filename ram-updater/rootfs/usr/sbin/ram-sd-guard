@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+[ -f /run/ram-updater.boot-id ]
+[ "$(cat /run/ram-updater.boot-id)" = "$(cat /proc/sys/kernel/random/boot_id)" ]
+case $(stat -f -c %t /) in 1021994|858458f6) ;; *) echo 'Root is not RAM'; exit 1;; esac
+[ "$(cat /sys/block/mmcblk0/device/type)" = SD ]
+[ "$(cat /sys/block/mmcblk0/device/cid)" = 035344534130384780d89653ac016279 ]
+[ "$(blockdev --getsize64 /dev/mmcblk0)" = 7948206080 ]
+# Reject every mount of the disk or any partition, including UUID aliases.
+for node in /sys/class/block/mmcblk0*; do
+    major_minor=$(cat "$node/dev")
+    if awk -v dev="$major_minor" '$3 == dev { found=1 } END { exit !found }' /proc/self/mountinfo; then
+        echo "SD still mounted: $node"; exit 1
+    fi
+done
+[ "$(wc -l < /proc/swaps)" = 1 ]
+[ ! -b /dev/mmcblk1 ]
+echo RAM_SD_GUARD_PASS

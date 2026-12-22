@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-20T16:40:10.704951+08:00",
+  "source_dtb": "sd-rescue/assets/board-original.dtb",
+  "dtb_bytes": 102850,
+  "dtb_sha256": "2adc5e094a209f8e7e0ea3a11d2134eb5f52c5896e4552b4f1abe5899f4232c5",
+  "source_dts": "sd-rescue/assets/board-original.dts",
+  "dts_sha256": "df7dfb88fdaac26528703404d6a11efa56c03e688c28210af51ea032646af1c0",
+  "original_resource_match": true,
+  "dtb_resource_sector": 3,
+  "header_names_not_present": {
+    "J505": [],
+    "F_AUDIO": [],
+    "LIN_L": [],
+    "LIN_R": [],
+    "HP_L": [],
+    "HP_R": [],
+    "MIC_DET": [],
+    "HP_DET": []
+  },
+  "codec_nodes": [
+    {
+      "name": "WM8960",
+      "node": "/i2c@ff660000/wm8960@1a",
+      "reg": "1a",
+      "compatible": "wm8960",
+      "codec_phandle": "120",
+      "i2s_controller": "/rockchip-i2s@0xff890000",
+      "hp_det_gpio": "bc 9 1",
+      "mic_det_gpio": "bc 7 0",
+      "gpio_translation": {
+        "hp": "GPIO7_B1 active-low",
+        "mic": "GPIO7_A7 active-high"
+      }
+    },
+    {
+      "name": "RK1000",
+      "node": "/i2c@ff160000/rk1000_codec@60",
+      "reg": "60",
+      "compatible": "rockchip,rk1000_codec",
+      "codec_phandle": "11f",
+      "i2s_controller": "/rockchip-i2s@0xff890000"
+    }
+  ],
+  "conclusion": "RK3288 is the I2S controller here; original DT declares external codecs, not a built-in analogue codec. J505 analogue wiring is not described by this DT.",
+  "j505_codec_confirmed": false,
+  "wm8960_is_candidate": true,
+  "limits": [
+    "DTS declaration does not prove physical PCB routing",
+    "RK1000 original boot log includes I2C -11; do not treat declaration as proof of physical chip or successful communication",
+    "No new audio DT or codec module loaded during this topology check"
+  ],
+  "datasheet_url": "https://rockchip.fr/RK3288%20datasheet%20V2.4.pdf#page=18"
+}

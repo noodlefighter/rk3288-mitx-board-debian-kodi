@@ -1,0 +1,2 @@
+obj-m += snd-soc-wm8960.o
+snd-soc-wm8960-y := wm8960.o

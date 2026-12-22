@@ -1,0 +1,10 @@
+{
+  "note": "Reference vendor source; exact build identity with board firmware not established.",
+  "files": [
+    {
+      "file": "legacy-wm8960.c",
+      "url": "https://raw.githubusercontent.com/mopplayer/Firefly-RK3288-Kernel-With-Mali764/master/sound/soc/codecs/wm8960.c",
+      "sha256": "24529bd10ebfaf4a4cc9d40fed2c88cb6073f1b85aa0daa8e4d0fff66cb3dea9"
+    }
+  ]
+}

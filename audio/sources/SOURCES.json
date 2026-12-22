@@ -1,0 +1,41 @@
+{
+  "tag": "v6.12.122",
+  "fetched_at": "2026-12-20T16:34:33.374202+08:00",
+  "files": [
+    {
+      "file": "wm8960.c",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.12.122/sound/soc/codecs/wm8960.c",
+      "sha256": "7ed2e0eb8ef1ace1e4da513c2a83f5fb41ca3542f3101511dbd3d2b91770d054"
+    },
+    {
+      "file": "wm8960.h",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.12.122/sound/soc/codecs/wm8960.h",
+      "sha256": "dc12f6e6a3ddc2b3729d1a3d307c6eec09ce3c592eb13f403c26cf58f8b1d2c1"
+    },
+    {
+      "file": "wlf,wm8960.yaml",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.12.122/Documentation/devicetree/bindings/sound/wlf,wm8960.yaml",
+      "sha256": "25cd70d30da827f7a3595e6b1a48ded9f4497d3399ac11f831cd11a1fc72f504"
+    },
+    {
+      "file": "simple-card.yaml",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.12.122/Documentation/devicetree/bindings/sound/simple-card.yaml",
+      "sha256": "045a151680b557db8561856a1b3327e127aca6d68d290f85ff79d3b1aa7b6c9d"
+    },
+    {
+      "file": "rockchip_i2s.c",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.12.122/sound/soc/rockchip/rockchip_i2s.c",
+      "sha256": "1f61f6e15142570a0cbe31eeae7b90f322f2d3efeb9f8308f5a130f4250ab2f1"
+    },
+    {
+      "file": "clk-rk3288.c",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.12.122/drivers/clk/rockchip/clk-rk3288.c",
+      "sha256": "2b943ca1df991bef22f835329c91d87859dabe625c3f6e4254d3036394121841"
+    },
+    {
+      "file": "GPL-2.0.txt",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.12.122/LICENSES/preferred/GPL-2.0",
+      "sha256": "f6b78c087c3ebdf0f3c13415070dd480a3f35d8fc76f3d02180a407c1c812f79"
+    }
+  ]
+}

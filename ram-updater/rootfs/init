@@ -1,0 +1,35 @@
+#!/bin/sh
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+export TERM=vt100 PS1='rk3288-ram-update# '
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /run /tmp
+mount -t devpts devpts /dev/pts
+mount -t tmpfs -o size=1400m tmpfs /run
+mount -t tmpfs -o size=32m tmpfs /tmp
+echo 'RK3288 RAM SD UPDATER: no SD filesystems mounted; no automatic writes'
+for module in i2c_rk3x rk808_regulator clk_rk808 fixed dw_mmc_rockchip realtek dwmac_rk; do
+    modprobe "$module" || echo "MODULE_LOAD_FAILED=$module"
+done
+for attempt in 1 2 3 4 5 6 7 8 9 10; do
+    mdev -s
+    [ -b /dev/mmcblk0 ] && [ -d /sys/class/net/eth0 ] && break
+    sleep 1
+done
+for disk in /sys/block/mmcblk[0-9]; do
+    [ -e "$disk" ] || continue
+    blockdev --setro "/dev/${disk##*/}"
+done
+cat /proc/sys/kernel/random/boot_id > /run/ram-updater.boot-id
+ifconfig eth0 hw ether d6:f3:1f:39:b1:2f
+ifconfig eth0 up
+udhcpc -n -q -i eth0 -t 6 -T 3 -s /etc/udhcpc.script || echo 'DHCP failed: configure static IPv4 from UART if needed.'
+echo 'RAM_UPDATER_READY'
+cat /proc/mounts
+ip addr show eth0
+echo 'Offline boot rollback is available: ram-restore-boot --execute'
+while :; do
+    setsid cttyhack sh -i < /dev/ttyS2 > /dev/ttyS2 2>&1
+    sleep 1
+done

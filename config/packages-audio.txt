@@ -1,0 +1,2 @@
+# Additional userspace for the WM8960 HP/MIC test profile.
+alsa-utils

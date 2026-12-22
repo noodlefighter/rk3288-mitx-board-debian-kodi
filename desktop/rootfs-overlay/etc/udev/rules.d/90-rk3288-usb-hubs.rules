@@ -1,0 +1,3 @@
+# DWC2 hotplug can be missed once the root hub or either USB2514 sleeps.
+# Match controller ancestry so bus renumbering does not affect this rule.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", KERNELS=="ff540000.usb|ff580000.usb", ATTR{bDeviceClass}=="09", TEST=="power/control", ATTR{power/control}="on"

@@ -1,0 +1,46 @@
+#!/bin/sh
+# This writes only the verified 4 GiB image range of the known experimental SD.
+set -eu
+set -o pipefail
+image=${1:?Usage: ram-sd-install IMAGE.ZST COMPRESSED_SHA RAW_SHA BYTES [--execute]}
+compressed_sha=${2:?Missing compressed SHA256}
+raw_sha=${3:?Missing raw SHA256}
+bytes=${4:?Missing image size}
+ram-sd-guard
+[ "$bytes" = 4294967296 ]
+[ -f "$image" ]
+echo "$compressed_sha  $image" | sha256sum -c -
+echo DECOMPRESSED_IMAGE_VALIDATION_START
+actual=$(zstd -dc "$image" | sha256sum | cut -d' ' -f1)
+[ "$actual" = "$raw_sha" ]
+echo DECOMPRESSED_IMAGE_VALIDATION_PASS
+[ "${5:-}" = --execute ] || { echo 'Verification only; add --execute to write'; exit 0; }
+[ -s /run/backup.uploaded ]
+grep -q '^BACKUP_READY=yes$' /run/backup.ready
+ram-sd-guard
+trap 'blockdev --setro /dev/mmcblk0' EXIT
+blockdev --setrw /dev/mmcblk0
+echo SD_IMAGE_WRITE_START
+zstd -dc "$image" | dd of=/dev/mmcblk0 bs=4M iflag=fullblock conv=fsync &
+write_pid=$!
+while kill -0 "$write_pid" 2>/dev/null; do
+    sleep 20
+    awk '$3 == "mmcblk0" {print "SD_SECTORS_WRITTEN=" $10}' /proc/diskstats
+done
+wait "$write_pid"
+sync
+blockdev --flushbufs /dev/mmcblk0
+echo SD_DIRECT_READBACK_START
+dd if=/dev/mmcblk0 bs=4M count=1024 iflag=direct,fullblock | sha256sum > /run/sd-readback.sha256 &
+verify_pid=$!
+while kill -0 "$verify_pid" 2>/dev/null; do
+    sleep 20
+    awk '$3 == "mmcblk0" {print "SD_SECTORS_READ=" $6}' /proc/diskstats
+done
+wait "$verify_pid"
+actual=$(cut -d' ' -f1 /run/sd-readback.sha256)
+echo "SD_DIRECT_READBACK_SHA256=$actual"
+[ "$actual" = "$raw_sha" ]
+sync
+echo SD_IMAGE_INSTALL_AND_READBACK_PASS
+echo 'Use reboot -f to start the new SD system.'

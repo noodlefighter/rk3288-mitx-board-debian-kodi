@@ -1,0 +1,17 @@
+{
+  "board": "rk3288-7288mb",
+  "architecture": "armhf",
+  "suite": "trixie",
+  "kernel_series": "6.12",
+  "dt_source_repository": "gregkh/linux",
+  "dt_source_tag": "v6.12.122",
+  "sd_clock_hz": 25000000,
+  "gmac_phy_mode": "rgmii",
+  "gmac_tx_delay": 40,
+  "gmac_rx_delay": 25,
+  "gmac_reset_gpio": "GPIO4_B0 active-low; verify on hardware",
+  "emmc_enabled": false,
+  "board_hardware_tested_with_modern_kernel": false,
+  "independent_sd_boot_tested": false,
+  "legacy_uboot_modern_kernel_tested": false
+}

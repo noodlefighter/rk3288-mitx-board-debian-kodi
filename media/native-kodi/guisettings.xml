@@ -1,0 +1,11 @@
+<settings version="2">
+  <setting id="videoplayer.useprimedecoder">true</setting>
+  <setting id="videoplayer.useprimedecoderforhw">true</setting>
+  <setting id="videoplayer.useprimerenderer">0</setting>
+  <setting id="audiooutput.audiodevice">ALSA:default</setting>
+  <setting id="audiooutput.passthrough">false</setting>
+  <setting id="services.airplay">false</setting>
+  <setting id="services.esallinterfaces">false</setting>
+  <setting id="services.esenabled">true</setting>
+  <setting id="debug.screenshotpath">/storage/screenshots/</setting>
+</settings>

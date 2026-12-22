@@ -1,0 +1,12 @@
+[Unit]
+Description=Optional Rockchip network offload compatibility settings
+After=systemd-networkd.service
+ConditionPathExists=/etc/rk3288/disable-network-offload
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/ethtool -K eth0 tso off gso off gro off sg off tx off rx off
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

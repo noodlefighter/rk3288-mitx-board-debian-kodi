@@ -1,0 +1,315 @@
+#!/usr/bin/python3
+"""Play a video selected in Kodi on this board's X11 desktop."""
+import os
+from pathlib import Path
+import sys
+from urllib.parse import quote, unquote, urlsplit
+import xml.etree.ElementTree as ET
+
+os.environ.setdefault("GST_GL_PLATFORM", "egl")
+os.environ.setdefault("GST_GL_API", "gles2")
+os.environ.setdefault("GST_GL_WINDOW", "x11")
+os.environ.setdefault("GDK_BACKEND", "x11")
+
+media_dir = Path(os.environ.get("RK3288_MEDIA_DIR", "/usr/local/lib/rk3288-media"))
+codec_dir = media_dir / "gstreamer-1.0"
+if codec_dir.is_dir():
+    previous_path = os.environ.get("GST_PLUGIN_PATH_1_0")
+    os.environ["GST_PLUGIN_PATH_1_0"] = os.pathsep.join(filter(None, (str(codec_dir), previous_path)))
+
+import gi
+
+gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
+gi.require_version("GdkX11", "3.0")
+gi.require_version("Gst", "1.0")
+gi.require_version("GstVideo", "1.0")
+from gi.repository import Gdk, GdkX11, Gio, GLib, Gst, GstVideo, Gtk
+
+
+def smb_credentials(location):
+    """Find Kodi's saved login for the most specific matching SMB path."""
+    try:
+        paths = ET.parse(Path.home() / ".kodi/userdata/passwords.xml").findall("path")
+    except (OSError, ET.ParseError):
+        paths = []
+
+    path = unquote(location.path).rstrip("/") + "/"
+    matches = []
+    for entry in paths:
+        try:
+            source = urlsplit(entry.findtext("from", ""))
+            target = urlsplit(entry.findtext("to", ""))
+            directory = unquote(source.path).rstrip("/") + "/"
+            if (source.scheme == target.scheme == "smb"
+                    and source.hostname == target.hostname == location.hostname
+                    and source.port == target.port == location.port
+                    and path.startswith(directory) and target.username):
+                matches.append((len(directory), target))
+        except ValueError:
+            continue
+    login = location if location.username else max(matches, default=(0, None))[1]
+    if login is None:
+        return None
+    domain, _, username = unquote(login.username).rpartition(";")
+    return username, unquote(login.password or ""), domain
+
+
+def mount_smb(location, window, cancellable, on_ready, on_error):
+    parts = urlsplit(quote(location, safe=":/@%[];=!$&'()*+,"))
+    server = parts.netloc.rsplit("@", 1)[-1]
+    if not parts.hostname or not parts.path.strip("/"):
+        on_error("Invalid SMB file URL")
+        return
+    remote = Gio.File.new_for_uri("smb://" + server + quote(parts.path, safe="/%"))
+    login = smb_credentials(parts)
+    use_saved_login = login is not None
+
+    def mounted(file, operation):
+        nonlocal use_saved_login
+        try:
+            file.mount_enclosing_volume_finish(operation)
+        except GLib.Error as error:
+            if cancellable.is_cancelled():
+                return
+            if not error.matches(Gio.io_error_quark(), Gio.IOErrorEnum.ALREADY_MOUNTED):
+                if use_saved_login and error.code in (Gio.IOErrorEnum.PERMISSION_DENIED, Gio.IOErrorEnum.FAILED_HANDLED):
+                    use_saved_login = False
+                    start_mount(Gtk.MountOperation.new(window))
+                    return
+                on_error(f"Could not open SMB share: {error.message}")
+                return
+        path = file.get_path()
+        if path is None:
+            on_error("The SMB share has no local path. Check that gvfs-fuse is running.")
+            return
+        on_ready(Gio.File.new_for_path(path).get_uri())
+
+    def start_mount(operation):
+        remote.mount_enclosing_volume(Gio.MountMountFlags.NONE, operation, cancellable, mounted)
+
+    def authenticate(operation, _message, default_user, default_domain, _flags):
+        if operation.get_username() is not None:
+            operation.reply(Gio.MountOperationResult.ABORTED)
+            return
+        username, password, domain = login
+        operation.set_username(username or default_user)
+        operation.set_password(password)
+        operation.set_domain(domain or default_domain)
+        operation.set_password_save(Gio.PasswordSave.NEVER)
+        operation.reply(Gio.MountOperationResult.HANDLED)
+
+    if use_saved_login:
+        operation = Gio.MountOperation()
+        operation.connect("ask-password", authenticate)
+    else:
+        operation = Gtk.MountOperation.new(window)
+    start_mount(operation)
+
+
+def main(location):
+    Gst.init(None)
+    pipeline = Gst.ElementFactory.make("playbin3", "player")
+    sink = Gst.ElementFactory.make("glimagesink", "screen")
+    if not pipeline or not sink:
+        raise RuntimeError("GStreamer playbin3 or glimagesink is unavailable")
+    Gst.util_set_object_arg(pipeline, "flags", "video+audio+text+soft-volume+native-video")
+    pipeline.props.video_sink = sink
+    mount_request = Gio.Cancellable()
+
+    window = Gtk.Window(title="Video")
+    window.set_default_size(960, 540)
+    contents = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    canvas = Gtk.DrawingArea()
+    controls = Gtk.Box(spacing=8, margin=8)
+    contents.pack_start(canvas, True, True, 0)
+    contents.pack_start(controls, False, False, 0)
+    window.add(contents)
+
+    paused = False
+    result = 0
+    packed_display = None
+    finished = False
+    video_decoder = ""
+    deinterlace_requested = False
+    elapsed = Gtk.Label(label="00:00 / --:--")
+
+    def toggle(*_args):
+        nonlocal paused
+        paused = not paused
+        if paused and packed_display is not None:
+            packed_display.cancel_field()
+        if pipeline.props.uri:
+            pipeline.set_state(Gst.State.PAUSED if paused else Gst.State.PLAYING)
+        pause_button.set_label("Play" if paused else "Pause")
+
+    def seek(seconds):
+        if packed_display is not None:
+            packed_display.cancel_field()
+        ok, position = pipeline.query_position(Gst.Format.TIME)
+        if ok:
+            pipeline.seek_simple(
+                Gst.Format.TIME, Gst.SeekFlags.FLUSH | Gst.SeekFlags.KEY_UNIT,
+                max(0, position + seconds * Gst.SECOND),
+            )
+
+    def finish(*_args):
+        nonlocal finished
+        if finished:
+            return
+        finished = True
+        mount_request.cancel()
+        pipeline.set_state(Gst.State.NULL)
+        if packed_display is not None:
+            label = "H.264 progressive frames" if packed_display.deinterlace else "Main10 frames displayed"
+            print(f"{label}: {packed_display.presented}, average FPS: {packed_display.average_fps():.2f}",
+                  file=sys.stderr, flush=True)
+            packed_display.close()
+        Gtk.main_quit()
+
+    def button(label, action):
+        widget = Gtk.Button(label=label)
+        widget.connect("clicked", lambda _widget: action())
+        controls.pack_start(widget, False, False, 0)
+        return widget
+
+    pause_button = button("Pause", toggle)
+    button("−10 s", lambda: seek(-10))
+    button("+10 s", lambda: seek(10))
+    controls.pack_start(elapsed, True, True, 0)
+    button("Back to Kodi", finish)
+
+    def key_press(_window, event):
+        action = {
+            Gdk.KEY_space: toggle,
+            Gdk.KEY_Left: lambda: seek(-10),
+            Gdk.KEY_Right: lambda: seek(10),
+            Gdk.KEY_Escape: finish,
+        }.get(event.keyval)
+        if action:
+            action()
+        return bool(action)
+
+    def start(area):
+        surface = area.get_window()
+        GstVideo.VideoOverlay.set_window_handle(sink, GdkX11.X11Window.get_xid(surface))
+
+        def play(uri):
+            pipeline.props.uri = uri
+            if not paused:
+                pipeline.set_state(Gst.State.PLAYING)
+
+        if location.lower().startswith("smb://"):
+            mount_smb(location, window, mount_request, play, show_error)
+        else:
+            play(Gio.File.new_for_commandline_arg(location).get_uri())
+
+    def show_time():
+        position_ok, position = pipeline.query_position(Gst.Format.TIME)
+        duration_ok, duration = pipeline.query_duration(Gst.Format.TIME)
+
+        def format_time(value):
+            minutes, seconds = divmod(value // Gst.SECOND, 60)
+            return f"{minutes:02}:{seconds:02}"
+
+        if position_ok:
+            elapsed.set_text(f"{format_time(position)} / {format_time(duration) if duration_ok else '--:--'}")
+        return True
+
+    def show_error(text):
+        nonlocal result
+        if result:
+            return
+        result = 1
+        pipeline.set_state(Gst.State.NULL)
+        dialog = Gtk.MessageDialog(
+            transient_for=window, modal=True, message_type=Gtk.MessageType.ERROR,
+            buttons=Gtk.ButtonsType.CLOSE, text="Could not play this video",
+            secondary_text=text,
+        )
+        dialog.run()
+        dialog.destroy()
+        finish()
+
+    def end_of_stream(_bus, _event):
+        if packed_display is not None:
+            packed_display.present_pending()
+        finish()
+
+    def start_packed_display(deinterlace=False):
+        nonlocal packed_display
+        pipeline.set_state(Gst.State.NULL)
+        sys.path.insert(0, str(media_dir))
+        try:
+            from rk3288_nv15 import PackedDisplay
+            packed_display = PackedDisplay(
+                canvas, media_dir / "librk3288-nv15.so", show_error, deinterlace,
+            )
+        except (ImportError, OSError, RuntimeError) as failure:
+            show_error(str(failure))
+            return
+        pipeline.props.video_sink = packed_display.sink
+        label = "H.264 field interpolation via Mali GLES" if deinterlace else "NV15 DMA-BUF via Mali GLES"
+        print(f"Video output: {label}", file=sys.stderr, flush=True)
+        pipeline.set_state(Gst.State.PAUSED if paused else Gst.State.PLAYING)
+
+    def playback_error(_bus, event):
+        error, details = event.parse_error()
+        library = media_dir / "librk3288-nv15.so"
+        negotiation_failed = (
+            error.matches(Gst.CoreError.quark(), Gst.CoreError.NEGOTIATION)
+            or (details and "not-negotiated" in details)
+        )
+        if (packed_display is None and library.is_file() and video_decoder == "v4l2slh265dec"
+                and negotiation_failed):
+            start_packed_display()
+            return
+        print(f"GStreamer: {error.message}: {details}", file=sys.stderr)
+        show_error(error.message)
+
+    def enable_deinterlace():
+        if not finished and not result:
+            start_packed_display(deinterlace=True)
+        return GLib.SOURCE_REMOVE
+
+    def watch_h264_caps(_pad, probe):
+        nonlocal deinterlace_requested
+        event = probe.get_event()
+        if not deinterlace_requested and event.type == Gst.EventType.CAPS:
+            video = event.parse_caps().get_structure(0)
+            if video.get_string("interlace-mode") in ("mixed", "interleaved"):
+                deinterlace_requested = True
+                GLib.idle_add(enable_deinterlace)
+        return Gst.PadProbeReturn.OK
+
+    def decoder_added(_player, _bin, element):
+        nonlocal video_decoder
+        factory = element.get_factory()
+        kind = factory.get_metadata(Gst.ELEMENT_METADATA_KLASS) if factory else ""
+        if kind and kind.startswith("Codec/Decoder/Video"):
+            video_decoder = factory.get_name()
+            print(f"Video decoder: {video_decoder}", file=sys.stderr, flush=True)
+            if (video_decoder == "v4l2slh264dec" and codec_dir.is_dir()
+                    and not deinterlace_requested):
+                element.get_static_pad("src").add_probe(Gst.PadProbeType.EVENT_DOWNSTREAM, watch_h264_caps)
+
+    bus = pipeline.get_bus()
+    bus.add_signal_watch()
+    bus.connect("message::eos", end_of_stream)
+    bus.connect("message::error", playback_error)
+    pipeline.connect("deep-element-added", decoder_added)
+    window.connect("destroy", finish)
+    window.connect("key-press-event", key_press)
+    canvas.connect("realize", start)
+    GLib.timeout_add_seconds(1, show_time)
+    window.fullscreen()
+    window.show_all()
+    Gtk.main()
+    bus.remove_signal_watch()
+    return result
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit("Usage: rk3288-video-player MEDIA")
+    sys.exit(main(sys.argv[1]))

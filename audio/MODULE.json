@@ -1,0 +1,16 @@
+{
+  "built_at": "2026-12-20T17:34:40.762029+08:00",
+  "module": "modules/6.12.122+deb13-armmp/snd-soc-wm8960.ko",
+  "sha256": "b21769f78a8b402ec345bfea1e14b5e63f8b4624225fd24a20421bde9a5177eb",
+  "kernel_release": "6.12.122+deb13-armmp",
+  "headers_package": "linux-headers-6.12.122+deb13-armmp=6.12.122-1",
+  "source_tag": "v6.12.122",
+  "source_manifest": "sources/SOURCES.json",
+  "codec_source_modified": false,
+  "compiler": "gcc-14 (Debian 14.2.0-19) ARM native",
+  "build_command": "make -C /lib/modules/6.12.122+deb13-armmp/build M=$PWD modules",
+  "module_policy_overrides": false,
+  "external_module": true,
+  "signature": null,
+  "policy_note": "Loaded with ordinary modprobe under the existing Debian module policy. Kernel logs the expected external/unsigned module taint. No force flags, CRC changes or policy changes."
+}

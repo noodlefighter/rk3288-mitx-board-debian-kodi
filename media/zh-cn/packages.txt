@@ -1,0 +1,9 @@
+locales
+fonts-noto-cjk
+im-config
+fcitx5-pinyin
+fcitx5-frontend-gtk3
+kodi-peripheral-joystick
+kodi-game-libretro-bsnes-mercury-accuracy
+kodi-game-libretro-bsnes-mercury-balanced
+kodi-game-libretro-bsnes-mercury-performance

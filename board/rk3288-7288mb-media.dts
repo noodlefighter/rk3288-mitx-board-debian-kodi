@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+#include "rk3288-7288mb-lxde.dts"
+
+/ { model = "RK3288 7288MB Debian LXDE Media"; };
+
+&gpu {
+    mali-supply = <&vdd_gpu>;
+    status = "okay";
+};
+
+&gpu_opp_table {
+    /delete-node/ opp-400000000;
+    /delete-node/ opp-600000000;
+};
+
+&hevc { status = "okay"; };
+&hevc_mmu { status = "okay"; };

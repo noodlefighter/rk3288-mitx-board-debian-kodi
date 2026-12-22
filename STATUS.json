@@ -1,0 +1,290 @@
+{
+  "updated_at": "2026-12-20T19:36:25.686989+08:00",
+  "scope": "Debian LXDE image built, written to the board SD from RAM over wired LAN, fully read back, rebooted and desktop/audio verified via UART",
+  "suite": "trixie",
+  "architecture": "armhf",
+  "kernel_release": "6.12.122+deb13-armmp",
+  "profiles_prepared": [
+    "minimal",
+    "desktop",
+    "audio"
+  ],
+  "actual_rootfs_profile": "desktop",
+  "actual_image": {
+    "file": "output/rk3288-debian-trixie-armhf-lxde.img",
+    "bytes": 4294967296,
+    "sha256": "eed3a7454a53639dd5bd9a3a1ffa2d66a3519b0fb6601088a281059fe105c83c",
+    "root_partuuid": "22eaa9e8-02",
+    "compressed_file": "output/rk3288-debian-trixie-armhf-lxde.img.zst",
+    "compressed_bytes": 470390596,
+    "compressed_sha256": "431e34de1945ec299bb1fb4ced228fc3b778e64ec2082243a571aa935afd2c01",
+    "boot_route": "dual",
+    "lab_serial_root_autologin": true,
+    "full_flash_and_boot_tested": true
+  },
+  "rootfs": {
+    "file": "build/rootfs-desktop.tar",
+    "bytes": 1049761280,
+    "sha256": "41ba4cb49043f87a57dcc4b5381b965974bb55eef216c825a5056107128de987",
+    "profile": "desktop",
+    "kernel_release": "6.12.122+deb13-armmp",
+    "post_build_checks": "build/DESKTOP-ROOTFS-VALIDATION.json"
+  },
+  "computer_checks": {
+    "dtb_compiled_profiles": 5,
+    "dtb_structural_invariants_passed": true,
+    "dtbs_check_run": false,
+    "python_compilation_passed": true,
+    "shellcheck_passed": true,
+    "integration_tests_passed": 8,
+    "integration_tests_use_synthetic_non_deployable_payloads": true,
+    "real_image_layout_fat_ext4_and_raw_checks_passed": true,
+    "real_root_partition_hash_verified": true,
+    "real_fat_payload_files_verified": 8,
+    "real_rootfs_numeric_ownership_preservation_test_passed": true
+  },
+  "hardware_checks": {
+    "debian_boot_tested": true,
+    "modern_dtb_electrically_reviewed": false,
+    "independent_bootrom_to_sd_tested": false,
+    "legacy_uboot_modern_kernel_tested": true,
+    "actual_sd_flash_performed": true,
+    "emmc_enabled": false,
+    "display_gpu_rdp_tested": false,
+    "sd_flash_actor": "user",
+    "sd_boot_dtb_update_actor": "assistant",
+    "ethernet_bidirectional_tcp_tested": true,
+    "hdmi_edid_kms_pageflip_tested": true,
+    "hdmi_visual_confirmation_received": true,
+    "usb_flash_read_tested": true,
+    "usb_flash_write_tested": false,
+    "all_usb_ports_media_tested": true,
+    "evidence": "hardware-tests/session-20261220-130930/RESULTS.json",
+    "display_clock_accuracy_tested_passed": false,
+    "usb_otg_host_media_read_tested": true,
+    "usb_otg_vbus_gpio_verified": "GPIO0_B4 active-high",
+    "usb_otg_automatic_power_after_reboot_verified": true,
+    "ethernet_latest_connectivity_ok": true,
+    "ethernet_followup_status": "User reconnected cable; DHCP renew restored 192.168.201.238/24. Ten-second TCP receiver rates 941/942 Mbit/s, no retransmissions; 20/20 load ping replies; hardware error counters zero.",
+    "usb_far_upper_media_read_tested": true,
+    "usb_physical_ports_media_read_tested": 4,
+    "usb_hub_automatic_hotplug_after_suspend_verified": false,
+    "usb_hub_test_policy": "Historical USB tests held usb2 and both USB2514 hubs awake; later reboot restored automatic runtime PM, no persistent change",
+    "usb_far_lower_media_read_tested": true,
+    "all_usb_ports_media_test_scope": "Enumeration and two 64 MiB direct reads per port plus read-only exFAT; hubs held awake for far ports; no write/full-capacity/power-limit test",
+    "ethernet_latest_test": {
+      "updated_at": "2026-12-20T15:55:38.501538+08:00",
+      "status": "passed_after_cable_reconnection_and_dhcp_renew",
+      "link": "1000Mb/s Full",
+      "ipv4_obtained": true,
+      "address": "192.168.201.238/24",
+      "gateway": "192.168.201.1",
+      "host": "192.168.201.248",
+      "actions": [
+        "User reconnected network cable",
+        "networkctl renew eth0"
+      ],
+      "gateway_ping": {
+        "sent": 3,
+        "received": 3
+      },
+      "host_idle_ping": {
+        "sent": 3,
+        "received": 3
+      },
+      "host_load_ping": {
+        "sent": 20,
+        "received": 20,
+        "loss_percent": 0,
+        "rtt_avg_ms": 1.782
+      },
+      "tcp": {
+        "seconds_each_direction": 10,
+        "board_to_host_receiver_mbps": 941,
+        "host_to_board_receiver_mbps": 942,
+        "board_to_host_retransmissions": 0,
+        "host_to_board_retransmissions": 0
+      },
+      "counters_before_tcp": {
+        "rx_packets": 156,
+        "tx_packets": 95,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 40,
+        "tx_dropped": 2
+      },
+      "counters_after_tcp": {
+        "rx_packets": 925475,
+        "tx_packets": 868199,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 50,
+        "tx_dropped": 2
+      },
+      "hardware_counters": {
+        "rx_crc_error": 0,
+        "rx_align_error": 0,
+        "rx_fifo_overflow": 0,
+        "tx_underflow": 0,
+        "tx_carrier_error": 0
+      },
+      "long_term_stability_tested": false,
+      "cause_note": "Recovered after the user reconnected the cable and DHCP was renewed; cable-only causation was not isolated.",
+      "evidence": [
+        "72_debian_network_replug_user",
+        "73_debian_network_replug_link",
+        "74_debian_network_replug_dhcp",
+        "75_debian_network_replug_tcp"
+      ]
+    },
+    "wm8960_pcm_playback_capture_tested": true,
+    "wm8960_analog_loopback_tested": false,
+    "lxde_desktop_tested": true,
+    "desktop_applications_and_screenshot_tested": true,
+    "sd_update_from_ram_over_lan_tested": true,
+    "sd_full_4gib_readback_verified": true,
+    "current_desktop_results": "hardware-tests/desktop-20261220-183545/RESULTS.json",
+    "current_ethernet_ipv4": "192.168.201.123/24"
+  },
+  "scope_limits": [
+    "Writable ext4 SD desktop; not production squashfs/overlay/A-B",
+    "LXDE software rendering and applications verified; GPU/Panfrost and RDP performance remain pending",
+    "Original U-Boot SD Update path tested; independent BootROM SD cold boot, damaged eMMC boot recovery and long-term stability remain pending"
+  ],
+  "hardware_image": {
+    "image_bytes": 4294967296,
+    "image_sha256": "94e71434ddcdf222d22d28dc9ac2d988bcce53d2382fbcda52a67eae422a3849",
+    "root_partuuid": "f8a10c07-02",
+    "board_dtb": {
+      "file": "rk3288-7288mb-hdmi.dtb",
+      "sha256": "1ab6e25f6b207101aab0c17bfbeb81d285d568b60177436bb5d3ff8c3b759350",
+      "source_tag": "v6.12.122"
+    },
+    "board_hardware_tested": false,
+    "file": "output/rk3288-debian-trixie-armhf-hwtest-v2.img",
+    "compression": {
+      "file": "rk3288-debian-trixie-armhf-hwtest-v2.img.zst",
+      "bytes": 209777435,
+      "sha256": "53bf1c9a4f0b29364c13ce0d7bc24c2c68be2aa923a1b36c89204caeefd00042",
+      "decoded_sha256": "94e71434ddcdf222d22d28dc9ac2d988bcce53d2382fbcda52a67eae422a3849",
+      "decoding_verified": true
+    },
+    "note": "Same DTB tested after SD resource update; newly packed file and its new PARTUUID have not been flashed as a whole"
+  },
+  "previous_hardware_image": {
+    "image_bytes": 4294967296,
+    "image_sha256": "ca36fa6597d65d2d4e5909dd5ddfcd654757cd703e3665f77b74e6720ead3679",
+    "root_partuuid": "b1c31ab8-02",
+    "board_dtb": {
+      "file": "rk3288-7288mb-hdmi.dtb",
+      "sha256": "717d4a9245462bd90089bfad223ce136577ca4c1cba28265f0f902649664b71b",
+      "source_tag": "v6.12.122"
+    },
+    "board_hardware_tested": false,
+    "file": "output/rk3288-debian-trixie-armhf-hwtest.img",
+    "note": "DTB tested on original SD root; this newly packed image and its new PARTUUID have not been flashed and booted as a whole",
+    "compression": {
+      "file": "rk3288-debian-trixie-armhf-hwtest.img.zst",
+      "bytes": 209777328,
+      "sha256": "1b2580e9b85cf2cedf949229d20e71be7dd914cb8080e9f499f17a60bf72b020",
+      "decoded_sha256": "ca36fa6597d65d2d4e5909dd5ddfcd654757cd703e3665f77b74e6720ead3679",
+      "decoding_verified": true
+    }
+  },
+  "audio_preparation": {
+    "phase": "WM8960 driver + PCM/DMA passed; external analog loopback pending",
+    "review": "audio/J505-TOPOLOGY.json",
+    "results": "hardware-tests/audio-20261220-163319/RESULTS.json",
+    "wm8960_module_present_in_stock_kernel": false,
+    "wm8960_module_built": true,
+    "audio_dt_applied": true,
+    "build_tools_and_matching_headers_installed": true,
+    "j505_codec_physically_confirmed": false,
+    "playback_capture_pcm_passed": true,
+    "analog_loopback_tested": false,
+    "auto_mixer_after_reboot_passed": true
+  },
+  "current_board_configuration": {
+    "boot_id": "059e9b64-5ec6-4692-9cc0-c401eff894f9",
+    "board_dtb": "rk3288-7288mb-lxde.dtb",
+    "board_dtb_sha256": "bfc21965c0ec130ccbc37d5d368f130dfac035c7f62162914a73f551126cefd9",
+    "resource_region_sha256": "e5445600bb9aa1e7a99022470b9a6516ddb578f0a865b688947c30d0b639595c",
+    "root_partuuid": "22eaa9e8-02",
+    "note": "Full LXDE image written and directly verified before first boot; normal writable-root first-boot changes now exist"
+  },
+  "audio_image": {
+    "file": "debian/output/rk3288-debian-trixie-armhf-audio.img",
+    "bytes": 4294967296,
+    "sha256": "c76fcdb679a260c56628cd9c5db8c4e362fa8371b1ddb0058b451c501882cafe",
+    "root_partuuid": "d6685f88-02",
+    "board_dtb": {
+      "file": "rk3288-7288mb-audio.dtb",
+      "sha256": "76c0a4c00e605eccf4d89ba716a233a174bb90f6390dad977dca36e5ce1dd857",
+      "source_tag": "v6.12.122"
+    },
+    "rootfs_source": {
+      "file": "rootfs-audio.tar",
+      "sha256": "fb46b378be8d20d04b04c2399758cf4c9246e283bfbe1cf4be47628b167fc37d",
+      "profile": "audio",
+      "lab_serial_root_autologin": true
+    },
+    "computer_validation": {
+      "image_sha256": "c76fcdb679a260c56628cd9c5db8c4e362fa8371b1ddb0058b451c501882cafe",
+      "layout_and_filesystems_valid": true,
+      "fat_payload_verified": 8,
+      "root_partition_hash_valid": true,
+      "legacy_boot_format_checked": true,
+      "board_hardware_tested": false,
+      "emmc_disabled": true
+    },
+    "compressed": {
+      "file": "rk3288-debian-trixie-armhf-audio.img.zst",
+      "bytes": 196820887,
+      "sha256": "24d374f9b91a469680af8df8404e5a2feb23c255c6cab1cbddc89aff744271fb",
+      "decoded_sha256": "c76fcdb679a260c56628cd9c5db8c4e362fa8371b1ddb0058b451c501882cafe",
+      "decoding_verified": true
+    },
+    "full_flash_boot_tested": false
+  },
+  "audio_rootfs_validation": "build/AUDIO-ROOTFS-VALIDATION.json",
+  "previous_actual_image": {
+    "file": "output/rk3288-debian-trixie-armhf.img",
+    "bytes": 4294967296,
+    "sha256": "80945c0716e12f505a86090353eee025197716ea5b35e4b38b03d72b56f3e7e7",
+    "root_partuuid": "5c9db592-02",
+    "compressed_file": "output/rk3288-debian-trixie-armhf.img.zst",
+    "compressed_bytes": 212504079,
+    "compressed_sha256": "cabe73817f71ba457edc95edb170aff84b4ecf0700a37ccf6a7921e63c37a3a7",
+    "compressed_decoding_hash_verified": true,
+    "boot_route": "dual",
+    "lab_serial_root_autologin": true
+  },
+  "previous_minimal_rootfs": {
+    "file": "build/rootfs.tar",
+    "bytes": 361584640,
+    "sha256": "a387209ed1143606b4302fb6e5705ef7e827001966fc3cefb2f177858dda7144",
+    "apt_archive_verification": "normal Debian signed APT, no verification bypass flags",
+    "early_modules": [
+      "dw_mmc",
+      "dw_mmc_rockchip",
+      "i2c_rk3x",
+      "rk808_regulator",
+      "ext4"
+    ],
+    "post_build_checks": "build/ROOTFS-VALIDATION.json"
+  },
+  "desktop_image": {
+    "file": "output/rk3288-debian-trixie-armhf-lxde.img",
+    "image_sha256": "eed3a7454a53639dd5bd9a3a1ffa2d66a3519b0fb6601088a281059fe105c83c",
+    "root_partuuid": "22eaa9e8-02",
+    "compressed": {
+      "file": "rk3288-debian-trixie-armhf-lxde.img.zst",
+      "bytes": 470390596,
+      "sha256": "431e34de1945ec299bb1fb4ced228fc3b778e64ec2082243a571aa935afd2c01",
+      "decoded_sha256": "eed3a7454a53639dd5bd9a3a1ffa2d66a3519b0fb6601088a281059fe105c83c",
+      "decoding_verified": true
+    },
+    "full_flash_and_boot_tested": true,
+    "results": "hardware-tests/desktop-20261220-183545/RESULTS.json"
+  }
+}

@@ -1,0 +1,14 @@
+<playercorefactory>
+  <players>
+    <player name="RK3288 Hardware Player" type="ExternalPlayer" audio="false" video="true">
+      <filename>/usr/local/bin/rk3288-video-player</filename>
+      <args>"{1}"</args>
+      <hidexbmc>true</hidexbmc>
+    </player>
+  </players>
+  <rules action="prepend">
+    <rule name="Local film files" video="true" filename="^(/|file://)" filetypes="mkv|mp4|m4v|mov|ts|m2ts" player="RK3288 Hardware Player"/>
+    <!-- Kodi's Linux external player passes the filename through a shell in double quotes. -->
+    <rule name="SMB film files" video="true" protocols="smb" filename="^smb://[^/@&quot;\x24\x60\x5c\r\n]+/[^&quot;\x24\x60\x5c\r\n]+$" filetypes="mkv|mp4|m4v|mov|ts|m2ts" player="RK3288 Hardware Player"/>
+  </rules>
+</playercorefactory>

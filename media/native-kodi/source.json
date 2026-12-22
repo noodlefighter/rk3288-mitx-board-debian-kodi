@@ -1,0 +1,6 @@
+{
+  "image": "LibreELEC-RK3288.arm-13.0-nightly-20261020-fb1edf2-tinker.img.gz",
+  "source": "https://test.libreelec.tv/13.0/Rockchip/tinker/LibreELEC-RK3288.arm-13.0-nightly-20261020-fb1edf2-tinker.img.gz",
+  "image_sha256": "ef581b5554c18d497fc0f01a016e3343ee3e1401ceb494cd5b788ec4b5e9f2e7",
+  "system_sha256": "a932fac26399785c2f7e43f862ee46179dee4dcd8bd16553eaa9aaa1418c3036"
+}

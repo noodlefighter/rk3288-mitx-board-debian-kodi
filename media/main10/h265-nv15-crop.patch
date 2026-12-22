@@ -1,0 +1,62 @@
+--- a/gstv4l2codech265dec.c
++++ b/gstv4l2codech265dec.c
+@@ -133,6 +133,7 @@
+ 
+   GstVideoConverter *convert;
+   gboolean need_crop;
++  gboolean downstream_crop;
+   gint crop_rect_width, crop_rect_height;
+   gint crop_rect_x, crop_rect_y;
+ };
+@@ -415,6 +416,18 @@
+   peer_caps = gst_pad_peer_query_caps (decoder->srcpad, NULL);
+   static_filter =
+       gst_caps_is_any (peer_caps) ? &static_src_caps_no_drm : &static_src_caps;
++  self->downstream_crop = FALSE;
++  for (guint i = 0; i < gst_caps_get_size (peer_caps); i++) {
++    const GstStructure *s = gst_caps_get_structure (peer_caps, i);
++    const gchar *format = gst_structure_get_string (s, "drm-format");
++
++    if (g_strcmp0 (format, "NV15") == 0 &&
++        gst_structure_has_field (s, "rk3288-crop-x") &&
++        gst_structure_has_field (s, "rk3288-crop-y")) {
++      self->downstream_crop = TRUE;
++      break;
++    }
++  }
+   gst_caps_unref (peer_caps);
+ 
+   filter = gst_v4l2_decoder_enum_src_formats (self->decoder, static_filter);
+@@ -450,6 +463,11 @@
+       gst_v4l2_decoder_set_output_state (GST_VIDEO_DECODER (self),
+       &self->vinfo_drm, self->display_width, self->display_height,
+       h265dec->input_state);
++
++  if (self->downstream_crop)
++    gst_caps_set_simple (self->output_state->caps,
++        "rk3288-crop-x", G_TYPE_INT, self->crop_rect_x,
++        "rk3288-crop-y", G_TYPE_INT, self->crop_rect_y, NULL);
+ 
+   if (GST_VIDEO_DECODER_CLASS (parent_class)->negotiate (decoder)) {
+     if (self->streaming)
+@@ -940,6 +958,11 @@
+     negotiation_needed = TRUE;
+   }
+ 
++  if (self->crop_rect_x != (sps->conformance_window_flag ? sps->crop_rect_x : 0) ||
++      self->crop_rect_y != (sps->conformance_window_flag ? sps->crop_rect_y : 0))
++    negotiation_needed = TRUE;
++  self->crop_rect_x = 0;
++  self->crop_rect_y = 0;
+   self->need_crop = FALSE;
+   if (sps->conformance_window_flag) {
+     crop_width = sps->crop_rect_width;
+@@ -1014,7 +1037,7 @@
+       }
+     }
+   } else {
+-    self->copy_frames = self->need_crop;
++    self->copy_frames = self->need_crop && !self->downstream_crop;
+   }
+ 
+   return GST_FLOW_OK;

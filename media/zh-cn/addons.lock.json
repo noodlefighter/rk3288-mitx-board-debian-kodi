@@ -1,0 +1,1302 @@
+[
+  {
+    "id": "game.controller.3do",
+    "version": "1.0.43",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.3do/game.controller.3do-1.0.43.zip",
+    "sha256": "92ae141f623494810d148609af836a436086c7c6dfa9fcd76e39c203acf3f5f2"
+  },
+  {
+    "id": "game.controller.amiga.cd32",
+    "version": "1.0.36",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.amiga.cd32/game.controller.amiga.cd32-1.0.36.zip",
+    "sha256": "5e3c7e493a2263e50795ef9ee099b4f9851c5f682ee038f794ea019b79c7b6a6"
+  },
+  {
+    "id": "game.controller.amiga.pro.joystick",
+    "version": "1.0.11",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.amiga.pro.joystick/game.controller.amiga.pro.joystick-1.0.11.zip",
+    "sha256": "0fea6a6b8801202c761c7bfa9427ccad582d7f215a306f1a44cc67ca2b57d75c"
+  },
+  {
+    "id": "game.controller.amstrad.joystick",
+    "version": "1.0.39",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.amstrad.joystick/game.controller.amstrad.joystick-1.0.39.zip",
+    "sha256": "e521357c9a93c1dca8e33b68ed03ef80c90f7587e376f295455fa106b64ecb30"
+  },
+  {
+    "id": "game.controller.amstrad.keyboard",
+    "version": "1.0.49",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.amstrad.keyboard/game.controller.amstrad.keyboard-1.0.49.zip",
+    "sha256": "5e872eb6ef787a1d70a0fe1212e5048d76bde8dc31096f81279ae2577fe64671"
+  },
+  {
+    "id": "game.controller.atari.2600",
+    "version": "1.1.38",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.atari.2600/game.controller.atari.2600-1.1.38.zip",
+    "sha256": "9c4992afef4aaee532c76fb640129b755b2a50c53f227c216819174b62542ccd"
+  },
+  {
+    "id": "game.controller.atari.5200",
+    "version": "1.0.46",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.atari.5200/game.controller.atari.5200-1.0.46.zip",
+    "sha256": "22123c3444b72af9a50fe654982e3ec508ab836c179a70637ca44cb50628a1a0"
+  },
+  {
+    "id": "game.controller.atari.7800.gamepad",
+    "version": "1.0.43",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.atari.7800.gamepad/game.controller.atari.7800.gamepad-1.0.43.zip",
+    "sha256": "2ca6fe0d81a8971f1ad6ab777563bb51920f6660faa8a1fb466d29293a3106de"
+  },
+  {
+    "id": "game.controller.atari.7800.proline",
+    "version": "1.0.43",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.atari.7800.proline/game.controller.atari.7800.proline-1.0.43.zip",
+    "sha256": "5bb6f4b80ed9cad83b3080aeafdc2370282b4f98d7ed2b827e7a2b40e5b65272"
+  },
+  {
+    "id": "game.controller.atari.800",
+    "version": "1.0.13",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.atari.800/game.controller.atari.800-1.0.13.zip",
+    "sha256": "7d4575ceadb46aa91caba9ad80cd7a0878a9c9bba538b26beefb6af6867baf5d"
+  },
+  {
+    "id": "game.controller.atari.lynx",
+    "version": "1.0.41",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.atari.lynx/game.controller.atari.lynx-1.0.41.zip",
+    "sha256": "1c299110900516fd1c135e69361ade63419d0b6ce0df752d2112cfd260ac8d0b"
+  },
+  {
+    "id": "game.controller.atari.xges.xg1",
+    "version": "1.0.32",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.atari.xges.xg1/game.controller.atari.xges.xg1-1.0.32.zip",
+    "sha256": "3169f27113c55f5745d3fe45939b1571f338739d15cfac3b53661bc75de5197d"
+  },
+  {
+    "id": "game.controller.colecovision",
+    "version": "1.0.42",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.colecovision/game.controller.colecovision-1.0.42.zip",
+    "sha256": "ef6d5126789e561c64ff2b98dc2c1cdb506e64106f53c27b3c5f0556d3b95525"
+  },
+  {
+    "id": "game.controller.default",
+    "version": "1.0.42",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.default/game.controller.default-1.0.42.zip",
+    "sha256": "55aa8d3a4f9ecb8f786373e0465ab0e6da3d47fd4088b09666d180ef89680a37"
+  },
+  {
+    "id": "game.controller.elektronika.bk",
+    "version": "1.0.26",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.elektronika.bk/game.controller.elektronika.bk-1.0.26.zip",
+    "sha256": "90dd5a2acda2eb31087d7e66cd2fe37d176e9bb0ec190adf9a8223ba98511706"
+  },
+  {
+    "id": "game.controller.gameboy",
+    "version": "1.0.45",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.gameboy/game.controller.gameboy-1.0.45.zip",
+    "sha256": "f7b645eb8fee5fe5c6d59f65d78177e9bce6721b99fe61e508ed7a2edb903f0d"
+  },
+  {
+    "id": "game.controller.gba",
+    "version": "1.0.43",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.gba/game.controller.gba-1.0.43.zip",
+    "sha256": "6e74a5f035caa8b999ec940819ccb0bfe4cf8adee082068f4bbde910e580f1fd"
+  },
+  {
+    "id": "game.controller.genesis.3button",
+    "version": "1.0.23",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.genesis.3button/game.controller.genesis.3button-1.0.23.zip",
+    "sha256": "6811f8303a13e8bba025ac047cae5b59799416362418c37e672d565e9d757795"
+  },
+  {
+    "id": "game.controller.genesis.4wayplay",
+    "version": "1.0.10",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.genesis.4wayplay/game.controller.genesis.4wayplay-1.0.10.zip",
+    "sha256": "224463c1bbf9702e5caddbc08c0431d999e0065917f11a4cb415082df3672aa6"
+  },
+  {
+    "id": "game.controller.genesis.6button",
+    "version": "1.0.53",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.genesis.6button/game.controller.genesis.6button-1.0.53.zip",
+    "sha256": "6274155bef99bde3714633362a3c452e65afb460b9a5035ff510c8ad580f879d"
+  },
+  {
+    "id": "game.controller.genesis.mouse",
+    "version": "1.0.43",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.genesis.mouse/game.controller.genesis.mouse-1.0.43.zip",
+    "sha256": "fa43d7c9271d81f60f60436855e5f731455c30def6a192da3ef74451fc06b6ab"
+  },
+  {
+    "id": "game.controller.genesis.teamplayer",
+    "version": "1.0.7",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.genesis.teamplayer/game.controller.genesis.teamplayer-1.0.7.zip",
+    "sha256": "193b2c5a984e18075f1bafe480430474b4450b834514f87064f628294eb6ae39"
+  },
+  {
+    "id": "game.controller.keyboard",
+    "version": "1.1.43",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.keyboard/game.controller.keyboard-1.1.43.zip",
+    "sha256": "ddcf4b9e380373d9df6963ee4bbfb87ffb19471a8ff825af4cf72b62d541c5b8"
+  },
+  {
+    "id": "game.controller.konami.justifier.player2",
+    "version": "1.0.32",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.konami.justifier.player2/game.controller.konami.justifier.player2-1.0.32.zip",
+    "sha256": "e12a4eaf2b639f6e23fc959d386ec3fda328353c95e6b02bec744bf9b0eb1d73"
+  },
+  {
+    "id": "game.controller.konami.justifier.ps",
+    "version": "1.0.31",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.konami.justifier.ps/game.controller.konami.justifier.ps-1.0.31.zip",
+    "sha256": "1b89c7368ad14b37e651732780e28150cba749bdf2d79d29f01c23f00b9fdb0a"
+  },
+  {
+    "id": "game.controller.konami.justifier.snes",
+    "version": "1.0.32",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.konami.justifier.snes/game.controller.konami.justifier.snes-1.0.32.zip",
+    "sha256": "c8eaecb986fd68babd1d41def2e359bd3db059251543cd722bd7d79244841783"
+  },
+  {
+    "id": "game.controller.mouse",
+    "version": "1.0.26",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.mouse/game.controller.mouse-1.0.26.zip",
+    "sha256": "045b9ac54002708a59e6b84be0de85745fb9bbbec0c1b9ed2ebd8c44d1b65dad"
+  },
+  {
+    "id": "game.controller.msx.joystick",
+    "version": "1.0.30",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.msx.joystick/game.controller.msx.joystick-1.0.30.zip",
+    "sha256": "92f3820e86b17476af4a62f9f04f74fb31eec1ab52857f3186490315d7c8694a"
+  },
+  {
+    "id": "game.controller.msx.keyboard",
+    "version": "1.0.44",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.msx.keyboard/game.controller.msx.keyboard-1.0.44.zip",
+    "sha256": "3bb10b590fe3ec8b3e25ae7a379b4495e6ae8a16bdd670ade85165e01b574eb3"
+  },
+  {
+    "id": "game.controller.n64",
+    "version": "1.0.40",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.n64/game.controller.n64-1.0.40.zip",
+    "sha256": "682a1b528f629757dcaebadd2f109360fe516df5f1e16201daa35e09439b9543"
+  },
+  {
+    "id": "game.controller.nds",
+    "version": "1.0.44",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.nds/game.controller.nds-1.0.44.zip",
+    "sha256": "e2e07785913cc07eaeb25b9433a1011759411c7dabe599fa99afefbdf283ee69"
+  },
+  {
+    "id": "game.controller.nes",
+    "version": "1.0.44",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.nes/game.controller.nes-1.0.44.zip",
+    "sha256": "794cf71e8548fcd3272140a83f0b144a5ad6774c89c3b48730f42d1399b9a1ca"
+  },
+  {
+    "id": "game.controller.nes.four.score",
+    "version": "1.0.26",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.nes.four.score/game.controller.nes.four.score-1.0.26.zip",
+    "sha256": "5449ca7cf0a0c1ab29496ba9781020ad870f15f139c0fbc62db659c4303b1f00"
+  },
+  {
+    "id": "game.controller.ngp",
+    "version": "1.0.38",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.ngp/game.controller.ngp-1.0.38.zip",
+    "sha256": "c9ef255bc7b3dc0fcc82cf1a67035e2b19e3a7641c5d090dc0e92125521c512a"
+  },
+  {
+    "id": "game.controller.odyssey2",
+    "version": "1.0.41",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.odyssey2/game.controller.odyssey2-1.0.41.zip",
+    "sha256": "a0371bbfec9a4d4c4285cdf20a357a43e55b7b25788d6b87b0664c7e1d7d6bc6"
+  },
+  {
+    "id": "game.controller.pce",
+    "version": "1.0.38",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.pce/game.controller.pce-1.0.38.zip",
+    "sha256": "7d9973d01902a117cc820a7a30af2f8316aaec30b72d53336cb9159080f193bd"
+  },
+  {
+    "id": "game.controller.pcfx",
+    "version": "1.0.39",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.pcfx/game.controller.pcfx-1.0.39.zip",
+    "sha256": "3380048453a1674a479c2d0501be8941ca99bb5f62f106121410428a555e5aeb"
+  },
+  {
+    "id": "game.controller.pcfx.mouse",
+    "version": "1.0.32",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.pcfx.mouse/game.controller.pcfx.mouse-1.0.32.zip",
+    "sha256": "1daf27847a78a62ab10db8d83272a653a3e4298ff7856a7d461f4e2edd955a3c"
+  },
+  {
+    "id": "game.controller.ps.dualanalog",
+    "version": "1.0.42",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.ps.dualanalog/game.controller.ps.dualanalog-1.0.42.zip",
+    "sha256": "26bfd88654295261d58991e1fdfee0d1feb73cd20ac97cbef2f05696d2bbf199"
+  },
+  {
+    "id": "game.controller.ps.dualshock",
+    "version": "1.0.42",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.ps.dualshock/game.controller.ps.dualshock-1.0.42.zip",
+    "sha256": "9f3c981f4af74f7581fbb8f632da50072cee3de75c0d02d7f4949fc1607a6f7f"
+  },
+  {
+    "id": "game.controller.ps.gamepad",
+    "version": "1.0.38",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.ps.gamepad/game.controller.ps.gamepad-1.0.38.zip",
+    "sha256": "d61b14faa5e70939dd0a37d116ceba5276a80ec70b44693059d23b904d766759"
+  },
+  {
+    "id": "game.controller.ps.guncon.japan",
+    "version": "1.0.31",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.ps.guncon.japan/game.controller.ps.guncon.japan-1.0.31.zip",
+    "sha256": "875ab8d16138447dd7a753d0eb6b6f42ea4141ad217f98e03a3ef8bd4a50f2f0"
+  },
+  {
+    "id": "game.controller.ps.guncon.western",
+    "version": "1.0.31",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.ps.guncon.western/game.controller.ps.guncon.western-1.0.31.zip",
+    "sha256": "b17101146ecbaf513ae69f3790ede7e4c256e0b6d1433f166c932b60fd3bf952"
+  },
+  {
+    "id": "game.controller.ps.mouse",
+    "version": "1.0.32",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.ps.mouse/game.controller.ps.mouse-1.0.32.zip",
+    "sha256": "f5f56cc7cd0c7a175e9945d46ee36fdcd6f301646db4a3fb986687ad20227635"
+  },
+  {
+    "id": "game.controller.ps.multitap",
+    "version": "1.0.20",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.ps.multitap/game.controller.ps.multitap-1.0.20.zip",
+    "sha256": "06e34d059295ac38dd3326b02e1455a5b8b24d862c2b77d168aa726d5d332932"
+  },
+  {
+    "id": "game.controller.saturn",
+    "version": "1.0.41",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.saturn/game.controller.saturn-1.0.41.zip",
+    "sha256": "50ac7dc289a89a0472876a530a43047144e11648e603f8dca90f9eff79c5c312"
+  },
+  {
+    "id": "game.controller.saturn.3d.japan",
+    "version": "1.0.44",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.saturn.3d.japan/game.controller.saturn.3d.japan-1.0.44.zip",
+    "sha256": "23f471be35e8be7c715e71e40134bdfb241edd40fb15a9db84df71e75ea16727"
+  },
+  {
+    "id": "game.controller.saturn.3d.western",
+    "version": "1.0.44",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.saturn.3d.western/game.controller.saturn.3d.western-1.0.44.zip",
+    "sha256": "a2d1ed799d8b59a89257cb0620de82be2923fd208d2ffb75b17012a93ca592d4"
+  },
+  {
+    "id": "game.controller.saturn.arcade.racer",
+    "version": "1.0.41",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.saturn.arcade.racer/game.controller.saturn.arcade.racer-1.0.41.zip",
+    "sha256": "e76317176b1cb32fa1d6bbeb66f3c7e77c521679059d0ab11c4eaa5f2e0dc968"
+  },
+  {
+    "id": "game.controller.saturn.mission.stick",
+    "version": "1.0.44",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.saturn.mission.stick/game.controller.saturn.mission.stick-1.0.44.zip",
+    "sha256": "f74846092c0c8f0ca0b8e412fe1813e8949ac27d9f07a87826f836b59f9afb5a"
+  },
+  {
+    "id": "game.controller.saturn.mission.sticks",
+    "version": "1.0.43",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.saturn.mission.sticks/game.controller.saturn.mission.sticks-1.0.43.zip",
+    "sha256": "49e7272fa68d92b05c12245f1fe47a02baebba917178dd779de612033b3193d4"
+  },
+  {
+    "id": "game.controller.saturn.mouse",
+    "version": "1.0.32",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.saturn.mouse/game.controller.saturn.mouse-1.0.32.zip",
+    "sha256": "004ab5f38380bd633f8366bf0dc6db161a4e812ad44e6e1b1762b44875756767"
+  },
+  {
+    "id": "game.controller.saturn.multitap",
+    "version": "1.0.29",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.saturn.multitap/game.controller.saturn.multitap-1.0.29.zip",
+    "sha256": "1b53186c2815c5c96ba037d0c517eefa0d387ac1f5df7ee582f22203c9b916a7"
+  },
+  {
+    "id": "game.controller.saturn.twin.stick",
+    "version": "1.0.29",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.saturn.twin.stick/game.controller.saturn.twin.stick-1.0.29.zip",
+    "sha256": "e6bd917d2984f9070efc895015ca816a57b3502bc065e3199f393eb33addfcac"
+  },
+  {
+    "id": "game.controller.snes",
+    "version": "1.0.43",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.snes/game.controller.snes-1.0.43.zip",
+    "sha256": "045969fbf6b6e93a69ae8aea50c6a06951fb73b5582297f5bfdab993748bfaf1"
+  },
+  {
+    "id": "game.controller.snes.mouse",
+    "version": "1.0.31",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.snes.mouse/game.controller.snes.mouse-1.0.31.zip",
+    "sha256": "cd543711ff872cfe7c2b64b9510d5b8cf8c18152419a5a93e50fc9efa9fdcb57"
+  },
+  {
+    "id": "game.controller.snes.multitap",
+    "version": "1.0.19",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.snes.multitap/game.controller.snes.multitap-1.0.19.zip",
+    "sha256": "e7fbf50f6bd890a56589df930feaa8f3cd2253bd99672fa8d4a7d6665914a0ff"
+  },
+  {
+    "id": "game.controller.snes.super.scope",
+    "version": "1.0.33",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.snes.super.scope/game.controller.snes.super.scope-1.0.33.zip",
+    "sha256": "3fddeddbebd1670fd64d5827b406f328045bad931047ef756fc26f095731fd9f"
+  },
+  {
+    "id": "game.controller.vectrex",
+    "version": "1.0.35",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.vectrex/game.controller.vectrex-1.0.35.zip",
+    "sha256": "7bbb66fbe0dca69d493ab6712fa47927847ef10cd25a2ad03551fb1b2baef2d3"
+  },
+  {
+    "id": "game.controller.ws",
+    "version": "1.0.38",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/game.controller.ws/game.controller.ws-1.0.38.zip",
+    "sha256": "70692fecaa54808a807b7c82093c0d8f9ebb3d8f043642c611e2c4311195611b"
+  },
+  {
+    "id": "game.libretro",
+    "version": "22.9.3.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro/game.libretro-22.9.3.2.zip",
+    "sha256": "4b788954e2b6200a2cecff1bebcb0cede0365e1811526a5ee36a4cf8d4c3252e"
+  },
+  {
+    "id": "game.libretro.2048",
+    "version": "1.0.0.152.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.2048/game.libretro.2048-1.0.0.152.2.zip",
+    "sha256": "35c2463cbea3c07dc435ad3492d4910bfeae1fb6b091320897e425a38860908d"
+  },
+  {
+    "id": "game.libretro.81",
+    "version": "1.0.0.37.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.81/game.libretro.81-1.0.0.37.1.zip",
+    "sha256": "4f9bf6db45ec21155237f167215b13bd36aa38b7bf3cff4ee3c8e89c5cb8a1a6"
+  },
+  {
+    "id": "game.libretro.a5200",
+    "version": "2.0.2.28.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.a5200/game.libretro.a5200-2.0.2.28.1.zip",
+    "sha256": "3f47396ae544257cc6f851ce766150f11f516b95b55e07d28977416bea70dcfc"
+  },
+  {
+    "id": "game.libretro.atari800",
+    "version": "3.1.0.43.3",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.atari800/game.libretro.atari800-3.1.0.43.3.zip",
+    "sha256": "33abe8c457efbd353c7199e6b5e014ceaf1332ee3f14b1a8f437948313aa8bce"
+  },
+  {
+    "id": "game.libretro.beetle-bsnes",
+    "version": "0.9.26.35.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.beetle-bsnes/game.libretro.beetle-bsnes-0.9.26.35.2.zip",
+    "sha256": "7b3ea7d6540b5ba8ff62ec814b36bb56752c5d03bfc8459623678456389085bf"
+  },
+  {
+    "id": "game.libretro.beetle-gba",
+    "version": "0.9.36.40.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.beetle-gba/game.libretro.beetle-gba-0.9.36.40.1.zip",
+    "sha256": "3cba5c03bfb9f627719b3ddee881d81162a292230dcbe4ab374b87c4cde4c427"
+  },
+  {
+    "id": "game.libretro.beetle-lynx",
+    "version": "1.24.0.63.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.beetle-lynx/game.libretro.beetle-lynx-1.24.0.63.1.zip",
+    "sha256": "c8e3c1e1a2f6313c4624c9775fc92698a79720ccf45b0e2949fbc41fbd677cc1"
+  },
+  {
+    "id": "game.libretro.beetle-ngp",
+    "version": "1.29.0.43.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.beetle-ngp/game.libretro.beetle-ngp-1.29.0.43.2.zip",
+    "sha256": "f4dbb050d759ce189f076310c55e216b582ebdc96dfd555feb571f443c810273"
+  },
+  {
+    "id": "game.libretro.beetle-pce",
+    "version": "1.29.0.40.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.beetle-pce/game.libretro.beetle-pce-1.29.0.40.1.zip",
+    "sha256": "451c45c54771eb05381d516101ea5bb1746222cd792fac126b06a90f4d46bb74"
+  },
+  {
+    "id": "game.libretro.beetle-pce-fast",
+    "version": "1.31.0.71.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.beetle-pce-fast/game.libretro.beetle-pce-fast-1.31.0.71.1.zip",
+    "sha256": "544df8ed99b4d0e945739e100a6fd63d7f5f21d218d7709ac66afdfb208544c6"
+  },
+  {
+    "id": "game.libretro.beetle-pcfx",
+    "version": "0.9.36.50.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.beetle-pcfx/game.libretro.beetle-pcfx-0.9.36.50.1.zip",
+    "sha256": "7f2e28931a62ea5d73ea8a5eeb5a7f80bf9aa6d23651a5f6a0b443f011bc78b9"
+  },
+  {
+    "id": "game.libretro.beetle-psx",
+    "version": "0.9.44.96.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.beetle-psx/game.libretro.beetle-psx-0.9.44.96.1.zip",
+    "sha256": "94b09e83e457d37b738149517c4fbff2003f5ec7c45de4c086ed8731a30f9e48"
+  },
+  {
+    "id": "game.libretro.beetle-saturn",
+    "version": "1.32.1.65.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.beetle-saturn/game.libretro.beetle-saturn-1.32.1.65.1.zip",
+    "sha256": "69753c36718a63322b7ac169d9705c780e8e012dc0d75a676c9c978642dbb34f"
+  },
+  {
+    "id": "game.libretro.beetle-supergrafx",
+    "version": "1.29.0.54.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.beetle-supergrafx/game.libretro.beetle-supergrafx-1.29.0.54.1.zip",
+    "sha256": "e2315faaf0673d05cafd842183d0c633f20f7c8e8bcaba674ecca267cffb5e19"
+  },
+  {
+    "id": "game.libretro.beetle-vb",
+    "version": "1.31.0.49.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.beetle-vb/game.libretro.beetle-vb-1.31.0.49.1.zip",
+    "sha256": "0989cafe3b10b00a776dc521fbb15bfa01387b57b4d427eec1f733e033569299"
+  },
+  {
+    "id": "game.libretro.beetle-wswan",
+    "version": "0.9.35.52.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.beetle-wswan/game.libretro.beetle-wswan-0.9.35.52.2.zip",
+    "sha256": "33ef7edbb04a647d06119545c50fdfe6da3ced582faf88c055faf8febd3ba24e"
+  },
+  {
+    "id": "game.libretro.bk",
+    "version": "1.0.0.39.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.bk/game.libretro.bk-1.0.0.39.1.zip",
+    "sha256": "a264b96c165d894a5a9bd4a2d55b5ab733d01434bfcc9009406151a3ea6a075e"
+  },
+  {
+    "id": "game.libretro.bluemsx",
+    "version": "0.0.1.59.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.bluemsx/game.libretro.bluemsx-0.0.1.59.1.zip",
+    "sha256": "3b40b7017aa32fd45bcb7a05f89722dfbb2f0ad47b9985e0f63c1a34b30d4d86"
+  },
+  {
+    "id": "game.libretro.bnes",
+    "version": "0.83.0.38.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.bnes/game.libretro.bnes-0.83.0.38.1.zip",
+    "sha256": "a0b1b768f2d02f2b5275d356937fc6878b683010f31e91d16206da2020f5475b"
+  },
+  {
+    "id": "game.libretro.bsnes",
+    "version": "115.0.0.31.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.bsnes/game.libretro.bsnes-115.0.0.31.1.zip",
+    "sha256": "8f376ddbe075894eea2b34089183423c4858cdb1cd6632fcb6ac30606c5f42a7"
+  },
+  {
+    "id": "game.libretro.bsnes-hd",
+    "version": "10.6.0.16.4",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.bsnes-hd/game.libretro.bsnes-hd-10.6.0.16.4.zip",
+    "sha256": "7ccc74d08bd7b27c55e7ebba71f4d5e3810c0925af0ce81c938ded56dff642bd"
+  },
+  {
+    "id": "game.libretro.bsnes-mercury-performance",
+    "version": "0.94.0.39.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.bsnes-mercury-performance/game.libretro.bsnes-mercury-performance-0.94.0.39.2.zip",
+    "sha256": "38d6e72b6ea4c9ed6c778608711337d3479a2f84e7b0e84baee7d2939410bdc1"
+  },
+  {
+    "id": "game.libretro.bsnes2014-performance",
+    "version": "0.94.0.26.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.bsnes2014-performance/game.libretro.bsnes2014-performance-0.94.0.26.2.zip",
+    "sha256": "3b04fd858d0224e6507d37ffd49d5c0c6dc8d60b6df69b86147e0305f132fc4e"
+  },
+  {
+    "id": "game.libretro.cannonball",
+    "version": "0.0.1.40.3",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.cannonball/game.libretro.cannonball-0.0.1.40.3.zip",
+    "sha256": "b3b7fa3d3437819d54d6951bf539fd9a48006409d92008cc7c3cd62f6e76e53b"
+  },
+  {
+    "id": "game.libretro.cap32",
+    "version": "4.5.4.55.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.cap32/game.libretro.cap32-4.5.4.55.1.zip",
+    "sha256": "3112946718b59fc511eeb6b14bdafdcbdcfe9f30137dd8c17db73f85b226ca2d"
+  },
+  {
+    "id": "game.libretro.crocods",
+    "version": "0.0.1.35.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.crocods/game.libretro.crocods-0.0.1.35.2.zip",
+    "sha256": "5c4d70cbc81542052d7789feb91af4180cd2f90df8724c3d164b59c27e5ff17d"
+  },
+  {
+    "id": "game.libretro.dinothawr",
+    "version": "1.0.0.43.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.dinothawr/game.libretro.dinothawr-1.0.0.43.2.zip",
+    "sha256": "2fe7e3a478f0910f2ba929d5bb090cf1094f8c568231a2081e98d6bfce824d79"
+  },
+  {
+    "id": "game.libretro.dosbox",
+    "version": "4494.0.0.37.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.dosbox/game.libretro.dosbox-4494.0.0.37.1.zip",
+    "sha256": "ef9b3c1b927537cbeaf19a0edc8f45b7fa2981f42a5679927f928f1a1dcb7580"
+  },
+  {
+    "id": "game.libretro.dosbox-pure",
+    "version": "1.0.0.47.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.dosbox-pure/game.libretro.dosbox-pure-1.0.0.47.1.zip",
+    "sha256": "ad10710900457ee70c45e8690fb141d3d9e1642e0f6026f1150535449ec3c1fb"
+  },
+  {
+    "id": "game.libretro.fbneo",
+    "version": "1.0.0.96.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.fbneo/game.libretro.fbneo-1.0.0.96.2.zip",
+    "sha256": "c616ff2eab3d31f8b76ef8b13a6011e24004382cf86876bc749bcf83def13816"
+  },
+  {
+    "id": "game.libretro.fceumm",
+    "version": "0.0.1.62.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.fceumm/game.libretro.fceumm-0.0.1.62.2.zip",
+    "sha256": "ea622626786a20159fac52d8752c936b8df067c6d5b1c3ffe5bf670d735d881f"
+  },
+  {
+    "id": "game.libretro.fmsx",
+    "version": "6.0.0.52.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.fmsx/game.libretro.fmsx-6.0.0.52.1.zip",
+    "sha256": "87ed02873eb794d2a11bc1c0e1388f629ca8ad455bf250df74df4ebf21cfdcf3"
+  },
+  {
+    "id": "game.libretro.freechaf",
+    "version": "1.0.0.35.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.freechaf/game.libretro.freechaf-1.0.0.35.2.zip",
+    "sha256": "8ae4e057936de25667fec615166c2f145b808452849e46881f301a181aae1697"
+  },
+  {
+    "id": "game.libretro.freeintv",
+    "version": "1.2.0.37.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.freeintv/game.libretro.freeintv-1.2.0.37.2.zip",
+    "sha256": "acdff7c10ab53a1ee1bd4b8259f9f50bc85738d9863d1333e646d41730776c29"
+  },
+  {
+    "id": "game.libretro.fuse",
+    "version": "1.6.0.49.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.fuse/game.libretro.fuse-1.6.0.49.1.zip",
+    "sha256": "5e1ce1c5cd486399c1f0e21b3710fa3f87d7a2feefe5f035b8a5a0d6a63447c6"
+  },
+  {
+    "id": "game.libretro.gambatte",
+    "version": "0.5.0.74.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.gambatte/game.libretro.gambatte-0.5.0.74.1.zip",
+    "sha256": "e476fbead9c095923c8924ae077fbc70fc029e442a0da0e14d1494f3d5007595"
+  },
+  {
+    "id": "game.libretro.gearcoleco",
+    "version": "1.6.10.41.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.gearcoleco/game.libretro.gearcoleco-1.6.10.41.2.zip",
+    "sha256": "bf0d730cde0bddc02350b9824c4fa13384f7135d00006c49f932741bc21f34e2"
+  },
+  {
+    "id": "game.libretro.genplus",
+    "version": "1.7.4.87.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.genplus/game.libretro.genplus-1.7.4.87.1.zip",
+    "sha256": "b53b2cba734652fb516217f8d2d71f413c3d9a2e623234f2b51272c6fa0456ae"
+  },
+  {
+    "id": "game.libretro.gw",
+    "version": "1.6.3.40.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.gw/game.libretro.gw-1.6.3.40.1.zip",
+    "sha256": "4900d93d566d156b5b1d16a9372c02c846974f852230f63624c8020f49df42c6"
+  },
+  {
+    "id": "game.libretro.handy",
+    "version": "0.97.0.51.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.handy/game.libretro.handy-0.97.0.51.1.zip",
+    "sha256": "484f82e8d4feed9d1efa013fabe3eae7ce9ed7d2464214f96d11fb7e7b82b9ca"
+  },
+  {
+    "id": "game.libretro.hatari",
+    "version": "1.8.0.43.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.hatari/game.libretro.hatari-1.8.0.43.2.zip",
+    "sha256": "cd6661a2ffb5f14d8b181aeeb24f4a51539d407dd596598c3f6a5101563821db"
+  },
+  {
+    "id": "game.libretro.mame2003_plus",
+    "version": "0.0.1.112.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.mame2003_plus/game.libretro.mame2003_plus-0.0.1.112.1.zip",
+    "sha256": "1154f0da76a0a7cebc1a7c34bfee5befe8d45d4aca7cf242eda5a50182bb52b5"
+  },
+  {
+    "id": "game.libretro.mame2010",
+    "version": "0.139.0.40.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.mame2010/game.libretro.mame2010-0.139.0.40.1.zip",
+    "sha256": "0e63532410e78ab7c25d51c9100407888b0d9373db2f2f97349023a8a3b9a3d8"
+  },
+  {
+    "id": "game.libretro.melonds",
+    "version": "0.9.3.53.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.melonds/game.libretro.melonds-0.9.3.53.1.zip",
+    "sha256": "bf07e2bc2de380c7ae757b12e8aba7560e5e31d4bd1e5914dfb86bde72435a0a"
+  },
+  {
+    "id": "game.libretro.mesen",
+    "version": "0.9.9.42.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.mesen/game.libretro.mesen-0.9.9.42.2.zip",
+    "sha256": "d938890590c2c5ce81ebf7dcee8768e9cd5ff80828a68b8b3e8749009102b1ac"
+  },
+  {
+    "id": "game.libretro.mesen-s",
+    "version": "0.4.0.24.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.mesen-s/game.libretro.mesen-s-0.4.0.24.2.zip",
+    "sha256": "7f42b730c357b832c6fdc454d613983e250e2c0b7c89cf53ebd4fbbd6564c997"
+  },
+  {
+    "id": "game.libretro.mgba",
+    "version": "0.11.0.62.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.mgba/game.libretro.mgba-0.11.0.62.1.zip",
+    "sha256": "ced0d30aa6a178bd3d7f2ef19c7cc1936fcecd525b62854da16900756741f3e5"
+  },
+  {
+    "id": "game.libretro.neocd",
+    "version": "20.22.0.27.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.neocd/game.libretro.neocd-20.22.0.27.2.zip",
+    "sha256": "449b3dab1d84f51e9d912b2dbaf044dfb19d8881f0e627d8c1dc6e817bb2df4f"
+  },
+  {
+    "id": "game.libretro.nestopia",
+    "version": "2.0.0.70.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.nestopia/game.libretro.nestopia-2.0.0.70.1.zip",
+    "sha256": "b8f10a68aa56aff0cd2b668707ac02ab1e08178c146c6013d18cede74c5ef391"
+  },
+  {
+    "id": "game.libretro.nx",
+    "version": "1.0.0.45.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.nx/game.libretro.nx-1.0.0.45.2.zip",
+    "sha256": "7f99436ff88435f668c2a72412b25c28513f36e30162508f64f1324c1956ead8"
+  },
+  {
+    "id": "game.libretro.o2em",
+    "version": "1.18.0.59.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.o2em/game.libretro.o2em-1.18.0.59.1.zip",
+    "sha256": "ca0fd6907bc514b7da167103e38f364b3c24b9e1805b7224f410475adccce60b"
+  },
+  {
+    "id": "game.libretro.opera",
+    "version": "1.0.0.64.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.opera/game.libretro.opera-1.0.0.64.1.zip",
+    "sha256": "02f50173c20431c6f11dba22e30ad98b8e626611ccfcbc96fe2284cb7edb07fc"
+  },
+  {
+    "id": "game.libretro.pcsx-rearmed",
+    "version": "26.0.0.85.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.pcsx-rearmed/game.libretro.pcsx-rearmed-26.0.0.85.1.zip",
+    "sha256": "a93d85b51d213a223c7ddb258df85f70b8a767bc77b0ec055f0a944ddc5a9028"
+  },
+  {
+    "id": "game.libretro.pokemini",
+    "version": "0.60.0.45.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.pokemini/game.libretro.pokemini-0.60.0.45.2.zip",
+    "sha256": "fd62314c3525a83bebf885ba511b0bab4c09e23993e5363b4646fdb2f3ed7c76"
+  },
+  {
+    "id": "game.libretro.prboom",
+    "version": "2.5.0.56.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.prboom/game.libretro.prboom-2.5.0.56.2.zip",
+    "sha256": "612bca8bfe04d00f7f348cd42c2a8813f947d91afd369b9e6dabbe8ecb150c78"
+  },
+  {
+    "id": "game.libretro.prosystem",
+    "version": "1.3.0.52.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.prosystem/game.libretro.prosystem-1.3.0.52.1.zip",
+    "sha256": "839b5d444580dea9f962afc7eb6f47bd781a0f065b157420f0b1a53ee421f7d0"
+  },
+  {
+    "id": "game.libretro.px68k",
+    "version": "0.15.0.36.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.px68k/game.libretro.px68k-0.15.0.36.2.zip",
+    "sha256": "a57a44d4fb4531a0354d00378cb86c06b47ff9c650696b8ff7a6cbf7a5472081"
+  },
+  {
+    "id": "game.libretro.quasi88",
+    "version": "0.6.4.43.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.quasi88/game.libretro.quasi88-0.6.4.43.2.zip",
+    "sha256": "3892e0bd3e861942ed6cef20aab324767d2eb5aecd938f31e97ffef127c4379e"
+  },
+  {
+    "id": "game.libretro.quicknes",
+    "version": "1.0.0.47.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.quicknes/game.libretro.quicknes-1.0.0.47.2.zip",
+    "sha256": "4b2300445a9fd04e0d6b83a7ff218e789e2d2e876282bcfb4cd6e23b5ff6adf9"
+  },
+  {
+    "id": "game.libretro.same_cdi",
+    "version": "0.287.0.21.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.same_cdi/game.libretro.same_cdi-0.287.0.21.2.zip",
+    "sha256": "3e85027eafa6c33fd9904beedf8a6b4623b1a6350353127ba2910fc331994a59"
+  },
+  {
+    "id": "game.libretro.sameboy",
+    "version": "0.15.4.47.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.sameboy/game.libretro.sameboy-0.15.4.47.2.zip",
+    "sha256": "17683f7b928adea50e57f17df64d6628a1e2a08cad596186d87dd71621975f5b"
+  },
+  {
+    "id": "game.libretro.snes9x",
+    "version": "1.63.0.65.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.snes9x/game.libretro.snes9x-1.63.0.65.1.zip",
+    "sha256": "4e10265f52fedd4c44bb182f3f361e80934c692de86bb93285f599a296df3b7b"
+  },
+  {
+    "id": "game.libretro.snes9x2002",
+    "version": "7.2.0.48.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.snes9x2002/game.libretro.snes9x2002-7.2.0.48.2.zip",
+    "sha256": "6c5a820c7cb480b6f401913a1081eeddc352ee28ad8779d7c900c27bff59fa80"
+  },
+  {
+    "id": "game.libretro.snes9x2010",
+    "version": "1.52.4.49.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.snes9x2010/game.libretro.snes9x2010-1.52.4.49.2.zip",
+    "sha256": "968e9529268e4b820ceae23e84f4ade99f522a0b76a4c2b4e0274a0076a876ba"
+  },
+  {
+    "id": "game.libretro.stella",
+    "version": "8.0.0.93.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.stella/game.libretro.stella-8.0.0.93.1.zip",
+    "sha256": "76f169fd765677ccf0a6c3eaba1130d6eb233c87087e2236c7fcb4d63df43d66"
+  },
+  {
+    "id": "game.libretro.supafaust",
+    "version": "1.29.0.40.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.supafaust/game.libretro.supafaust-1.29.0.40.2.zip",
+    "sha256": "8608062312f57cdbbe49a91505b47f3958fd4188d209a823fc656f48541737e4"
+  },
+  {
+    "id": "game.libretro.swanstation",
+    "version": "1.0.0.44.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.swanstation/game.libretro.swanstation-1.0.0.44.1.zip",
+    "sha256": "188da669f3e106eb3491b219ae516751359b2cb96089978357bce8b2da26445d"
+  },
+  {
+    "id": "game.libretro.tgbdual",
+    "version": "0.8.3.48.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.tgbdual/game.libretro.tgbdual-0.8.3.48.1.zip",
+    "sha256": "fb2b192ef9041b35c75584d53e6c88dbfba946927b233bacacff9a6a5fc73536"
+  },
+  {
+    "id": "game.libretro.tyrquake",
+    "version": "0.62.0.53.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.tyrquake/game.libretro.tyrquake-0.62.0.53.2.zip",
+    "sha256": "2a3e55ba4737b7019f961d88fcc96e9dc9e2c0bcfd321c70af7047ef89c242ff"
+  },
+  {
+    "id": "game.libretro.uae",
+    "version": "5.3.1.106.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.uae/game.libretro.uae-5.3.1.106.1.zip",
+    "sha256": "6bba7e4994f67d042b912205d081ac69adaed11b945d151f1276ed22b18bbf9d"
+  },
+  {
+    "id": "game.libretro.uae2021",
+    "version": "2.6.1.1.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.uae2021/game.libretro.uae2021-2.6.1.1.2.zip",
+    "sha256": "446822433b9cf270bcbd1b166701a2d0c1b5482f286831d611bcee50ff09222e"
+  },
+  {
+    "id": "game.libretro.vbam",
+    "version": "2.2.3.83.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.vbam/game.libretro.vbam-2.2.3.83.1.zip",
+    "sha256": "560bc8d82dbcae82ed07086ecf0e0f9305c6ad0cf0b4e85cdeb4130f1ff3e396"
+  },
+  {
+    "id": "game.libretro.vecx",
+    "version": "1.2.0.55.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.vecx/game.libretro.vecx-1.2.0.55.1.zip",
+    "sha256": "6dbc6bcdd909b087ce581eb02115b1a0ff6ea9e5c662b3b77e4c8ad605c4911f"
+  },
+  {
+    "id": "game.libretro.vice_x128",
+    "version": "3.10.0.43.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.vice_x128/game.libretro.vice_x128-3.10.0.43.1.zip",
+    "sha256": "b5188f9a9bfcff1a17c74ce736d666e52f2696049a8a3613a4a7c8fea07eeaa6"
+  },
+  {
+    "id": "game.libretro.vice_x64",
+    "version": "3.10.0.81.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.vice_x64/game.libretro.vice_x64-3.10.0.81.1.zip",
+    "sha256": "a62928a3f6f7ea1a32e2dc74f2218dc9bfc0aed72ba387170c3c2fdbe9f43118"
+  },
+  {
+    "id": "game.libretro.vice_xplus4",
+    "version": "3.10.0.35.2",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.vice_xplus4/game.libretro.vice_xplus4-3.10.0.35.2.zip",
+    "sha256": "9c89feeddc7968f235f696143cd25b1b595290ef2df18c435cbef85757e88528"
+  },
+  {
+    "id": "game.libretro.vice_xvic",
+    "version": "3.10.0.47.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.vice_xvic/game.libretro.vice_xvic-3.10.0.47.1.zip",
+    "sha256": "57d77ae36f0a472958bc8a45714fb953ee8943d3fa633a0746b8ae0179e0b708"
+  },
+  {
+    "id": "game.libretro.virtualjaguar",
+    "version": "3.13.0.62.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.virtualjaguar/game.libretro.virtualjaguar-3.13.0.62.1.zip",
+    "sha256": "9546c50d4b0ab5c9e5a8595d0f8c11424447afebdf864e93e7b74268e607e371"
+  },
+  {
+    "id": "game.libretro.yabause",
+    "version": "0.9.15.81.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://addons.libreelec.tv/12.80.8/ARMv7/arm/game.libretro.yabause/game.libretro.yabause-0.9.15.81.1.zip",
+    "sha256": "c063df96623cf50a5cfd646b5ba337ee2f45219efde3c331e6ac948bb0c700cf"
+  },
+  {
+    "id": "metadata.atmovies.com.tw",
+    "version": "1.6.7",
+    "profiles": [
+      "desktop",
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/metadata.atmovies.com.tw/metadata.atmovies.com.tw-1.6.7.zip",
+    "sha256": "7687bb0bd8eec896791bba5f43d1c43e1537dc90514d67c35d7f12b33d2f48b9"
+  },
+  {
+    "id": "metadata.common.imdb.com",
+    "version": "3.3.0",
+    "profiles": [
+      "desktop",
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/metadata.common.imdb.com/metadata.common.imdb.com-3.3.0.zip",
+    "sha256": "e744bb7c060729cd001e99a905eaadb9a4f59abd1d99c65c2335759c2ad414a6"
+  },
+  {
+    "id": "metadata.common.themoviedb.org",
+    "version": "3.2.19",
+    "profiles": [
+      "desktop",
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/metadata.common.themoviedb.org/metadata.common.themoviedb.org-3.2.19.zip",
+    "sha256": "90a5977dec2163338ff341769558f18c6b73bd166029730be965a547fe899722"
+  },
+  {
+    "id": "resource.language.zh_cn",
+    "version": "11.0.105",
+    "profiles": [
+      "desktop",
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/resource.language.zh_cn/resource.language.zh_cn-11.0.105.zip",
+    "sha256": "62a2ca8d487bb5d0cabb52fe71c21174004627b5bd9d84de16913e0d4b023d05"
+  }
+]

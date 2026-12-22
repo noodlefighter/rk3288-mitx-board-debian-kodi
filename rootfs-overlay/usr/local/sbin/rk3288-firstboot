@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+# No machine-id or SSH private host keys are copied between seats.
+[ -s /etc/machine-id ] || systemd-machine-id-setup
+ssh-keygen -A
