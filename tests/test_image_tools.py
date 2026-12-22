@@ -51,9 +51,34 @@ class ImageTools(unittest.TestCase):
                 archive.addfile(t,io.BytesIO(data))
         cls.packer=load('pack-sd');cls.writer=load('write-sd')
         cls.image=cls.work/'fixture.img'
-        cls.args=argparse.Namespace(rootfs=cls.tar,dtb=ROOT/'build/dtb/rk3288-7288mb.dtb',
-            bootloader=ROOT/'cache/bootloader',output=cls.image,size_mib=1024,
-            boot_route='dual',mkimage=None,resource_tool=None,test_fixture=True)
+        dtb = ROOT / 'build/dtb/rk3288-7288mb.dtb'
+        bootloader = ROOT / 'cache/bootloader'
+        boot_route = 'dual'
+        mkimage = None
+        if not dtb.is_file() or not (bootloader / 'components.json').is_file():
+            # A fresh clone has no prepared board inputs. Use synthetic files to
+            # exercise layout, filesystems, and write protection in this case.
+            dtb = cls.work / 'fixture.dtb'
+            dts = dtb.with_suffix('.dts')
+            dts.write_text('/dts-v1/; / { mmc@ff0f0000 { status = "disabled"; }; };\n')
+            subprocess.run(['dtc', '-q', '-I', 'dts', '-O', 'dtb',
+                            '-o', str(dtb), str(dts)], check=True)
+            (cls.work / 'VALIDATION.json').write_text(json.dumps({
+                'sources': {'tag': 'v6.12.122'},
+                'compiled': [{'file': dtb.name,
+                              'sha256': hashlib.sha256(dtb.read_bytes()).hexdigest()}],
+            }))
+            bootloader = cls.work / 'fixture-bootloader'
+            bootloader.mkdir()
+            (bootloader / 'u-boot-rockchip.bin').write_bytes(b'synthetic U-Boot fixture')
+            (bootloader / 'components.json').write_text(json.dumps({'files': []}))
+            mkimage = cls.work / 'fixture-mkimage'
+            mkimage.write_text('#!/bin/sh\nshift "$(expr "$#" - 2)"\ncp -- "$1" "$2"\n')
+            mkimage.chmod(0o755)
+            boot_route = 'mainline'
+        cls.args = argparse.Namespace(rootfs=cls.tar, dtb=dtb, bootloader=bootloader,
+            output=cls.image, size_mib=1024, boot_route=boot_route, mkimage=mkimage,
+            resource_tool=None, test_fixture=True)
         cls.manifest_path=cls.packer.build(cls.args)
         cls.manifest=json.loads(cls.manifest_path.read_text())
     @classmethod

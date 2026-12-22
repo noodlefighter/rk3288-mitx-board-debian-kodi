@@ -266,6 +266,6 @@ if __name__ == '__main__':
     args = p.parse_args()
     try:
         path = build(args)
-        run('python3', ROOT/'scripts/verify-sd.py', '--manifest', path)
+        run('python3', ROOT/'scripts/verify-sd.py', '--manifest', path, '--bootloader', args.bootloader)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         raise SystemExit(str(error))

@@ -17,6 +17,7 @@ def require(condition):
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--manifest', type=Path, required=True)
 p.add_argument('--image', type=Path)
+p.add_argument('--bootloader', type=Path, default=ROOT/'cache/bootloader')
 a = p.parse_args()
 m = json.loads(a.manifest.read_text())
 image = regular(a.image or a.manifest.resolve().parent / m['image'])
@@ -54,7 +55,7 @@ with image.open('rb') as f:
             text = f.read(length)
             require(length < 4096 and m['root_partuuid'].encode() in text)
             stored = struct.unpack('<I', f.read(4))[0]
-            require(stored == rkcrc(text, ROOT/'cache/bootloader/rkcrc.h'))
+            require(stored == rkcrc(text, a.bootloader / 'rkcrc.h'))
             copies.append(text)
         require(len(set(copies)) == 1)
         for offset in (48,80,112):
