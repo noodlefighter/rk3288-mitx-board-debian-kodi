@@ -82,7 +82,12 @@ chroot "$stage" chown -R desktop:desktop /home/desktop/.kodi
 
 if [[ $profile == native ]]; then
     bundle=$stage/opt/rk3288-native-kodi
-    install -m 0755 "$project/media/native-kodi/mount-native.sh" "$bundle/"
+    native_sources=$project/media/native-kodi
+    install -m 0755 "$native_sources/mount-native.sh" "$bundle/"
+    advanced=$bundle/storage/.kodi/userdata/advancedsettings.xml
+    if [[ ! -e "$advanced" ]]; then
+        install -D -m 0600 "$native_sources/advancedsettings.xml" "$advanced"
+    fi
     python3 "$here/install-kodi.py" "$stage" native "$project/cache/kodi-addons"
 fi
 

@@ -28,6 +28,7 @@ install -m 0755 "$here"/{launch-native.sh,mount-native.sh} "$bundle/"
 install -d -m 0700 "$bundle/storage"
 install -d -m 0755 "$bundle/storage/screenshots"
 install -D -m 0600 "$here/guisettings.xml" "$bundle/storage/.kodi/userdata/guisettings.xml"
+install -m 0600 "$here/advancedsettings.xml" "$bundle/storage/.kodi/userdata/advancedsettings.xml"
 install -D -m 0644 "$here/source.json" "$bundle/source.json"
 install -D -m 0644 "$here/rk3288-native-kodi.service" "$work/etc/systemd/system/rk3288-native-kodi.service"
 systemctl --root "$work" disable lightdm.service

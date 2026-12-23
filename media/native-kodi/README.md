@@ -2,7 +2,7 @@
 
 [SD 镜像](../../output/rk3288-debian-trixie-armhf-kodi-native.img.zst) 从本板的 Debian 13 系统直接启动独立的 Kodi 22 会话。它保留已实测的 7.3.4 板级内核和 7288MB 设备树。Kodi 和 FFmpeg 来自最后一批官方 RK3288 LibreELEC 13 测试构建的只读 `SYSTEM` 文件。FFmpeg 使用 V4L2 Request，Kodi 通过 GBM/DRM PRIME 选择视频与界面平面。
 
-界面配置写入 `/opt/rk3288-native-kodi/storage/.kodi`。镜像使用干净的 Kodi 配置，可以通过“视频 → 文件 → 添加视频”添加 SMB 共享。原来的 Debian 桌面可以通过下面两条命令恢复。
+界面配置写入 `/opt/rk3288-native-kodi/storage/.kodi`。镜像使用干净的 Kodi 配置，可以通过“视频 → 文件 → 添加视频”添加 SMB 共享。在 Kodi 首页点左上角电源图标，或按键盘 `S`，选择“退出”回到 LXDE。重启后照常进入原生 Kodi。要把开机默认界面改为 Debian 桌面，可运行下面两条命令。
 
 ```sh
 systemctl disable --now rk3288-native-kodi.service

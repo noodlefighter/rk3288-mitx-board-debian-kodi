@@ -2,7 +2,15 @@
 set -euo pipefail
 bundle=$(cd -- "$(dirname -- "$0")" && pwd)
 temp=$(mktemp -d /run/rk3288-native-kodi.XXXXXX)
-trap 'umount -R "$temp"; rmdir "$temp"' EXIT
+exit_watcher=
+cleanup() {
+    if [[ -n $exit_watcher ]]; then
+        kill "$exit_watcher" 2>/dev/null || true
+    fi
+    umount -R "$temp"
+    rmdir "$temp"
+}
+trap cleanup EXIT
 mount -t tmpfs -o mode=0755,size=128m tmpfs "$temp"
 mkdir -p "$temp"/{system,root,work,upper}
 mount -t squashfs -o ro,loop "$bundle/SYSTEM" "$temp/system"
@@ -23,6 +31,23 @@ mount --bind /run/udev "$root/run/udev"
 cp -L /etc/resolv.conf "$root/run/libreelec/resolv.conf"
 cp -L /etc/hosts "$root/run/libreelec/hosts"
 cp -L /etc/ssl/certs/ca-certificates.crt "$root/run/libreelec/cacert.pem"
+# LibreELEC's Quit() only records an exit code. Let Debian stop Kodi cleanly
+# through the LightDM service conflict when the user selects Exit.
+menu=$root/usr/share/kodi/addons/skin.estuary/xml/DialogButtonMenu.xml
+grep -Fq '<onclick>Quit()</onclick>' "$menu"
+sed -i 's|<onclick>Quit()</onclick>|<onclick>System.Exec(/run/kodi-runtime/exit-to-desktop)</onclick>|' "$menu"
+runtime=$root/run/kodi-runtime
+mkfifo -m 0600 "$runtime/desktop-request"
+cat >"$runtime/exit-to-desktop" <<'SH'
+#!/bin/sh
+printf '%s\n' desktop > /run/kodi-runtime/desktop-request
+SH
+chmod 0700 "$runtime/exit-to-desktop"
+(
+    IFS= read -r request < "$runtime/desktop-request"
+    [[ $request == desktop ]] && systemctl --no-block start lightdm.service
+) &
+exit_watcher=$!
 python3 - <<'PY'
 import fcntl
 with open('/dev/tty0','rb') as vt:
