@@ -46,6 +46,8 @@ stage=$(mktemp -d "$project/build/kodi-zh/stage.XXXXXX")
 trap 'rm -rf -- "$stage"; rm -f -- "$out.partial"' EXIT
 tar -xf /input.tar -C "$stage"
 test -f "$stage/usr/share/kodi/system/addon-manifest.xml"
+install -D -m 0644 "$project/rootfs-overlay/etc/systemd/network/20-wired.network" \
+    "$stage/etc/systemd/network/20-wired.network"
 cp --remove-destination /etc/resolv.conf "$stage/etc/resolv.conf"
 apt_opts=(-o Acquire::Languages=none -o Acquire::Retries=2 -o Acquire::http::Timeout=45)
 if [[ -n ${APT_PROXY:-} ]]; then

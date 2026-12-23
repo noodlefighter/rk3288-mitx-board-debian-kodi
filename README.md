@@ -74,7 +74,7 @@ scripts/build-rootfs.sh --docker --profile minimal \
 2. 从 `/boot/vmlinuz-*-armmp` 确定唯一内核版本，核对 RK808、固定稳压器、MMC/DW MMC、I²C 和 ext4 配置。
 3. 对编为模块的启动驱动运行 modinfo，将匹配版本的模块及依赖装入 initramfs；设置 MODULES=list、gzip 并重新生成 initrd。
 4. 保存精确包版本、kernel-release、early-modules 和 lsinitramfs 文件列表。镜像打包会检查 rootfs tar 的哈希和版本，不使用原页面的部分下载内核包。
-5. 清空 machine-id、移除构建时 SSH 主机密钥；首次启动生成每板独立身份。DHCP 使用 systemd-networkd，日志保存在有限大小的 RAM 日志目录，不配置 swap。
+5. 清空 machine-id、移除构建时 SSH 主机密钥；首次启动生成每板独立身份。有线接口在启动和恢复链路后由 systemd-networkd 自动申请 DHCP；断链时移除旧租约的地址和路由，DHCPv4 使用网卡 MAC 作为客户端标识。日志保存在有限大小的 RAM 日志目录，不配置 swap。
 
 网络慢或容器直连受限时，可使用可选本地抓取器：
 

@@ -1,10 +1,12 @@
 [Match]
-Name=eth*
+Name=eth* en*
 
 [Network]
 DHCP=yes
+IgnoreCarrierLoss=no
 IPv6AcceptRA=yes
 LinkLocalAddressing=ipv6
 
 [DHCPv4]
+ClientIdentifier=mac
 RouteMetric=100
