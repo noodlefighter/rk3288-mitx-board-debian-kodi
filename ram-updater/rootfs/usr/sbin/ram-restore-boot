@@ -9,7 +9,7 @@ actual=$(zstd -dc /opt/original-boot.img.zst | sha256sum | cut -d' ' -f1)
 trap 'blockdev --setro /dev/mmcblk0' EXIT
 blockdev --setrw /dev/mmcblk0
 for offset in 48 80 112; do
-    zstd -dc /opt/original-boot.img.zst | dd of=/dev/mmcblk0 bs=1M seek="$offset" count=32 conv=notrunc,fsync
+    zstd -dc /opt/original-boot.img.zst | dd of=/dev/mmcblk0 bs=1M seek="$offset" count=32 iflag=fullblock conv=notrunc,fsync
     actual=$(dd if=/dev/mmcblk0 bs=1M skip="$offset" count=32 iflag=direct | sha256sum | cut -d' ' -f1)
     [ "$actual" = "$old_sha" ]
 done
