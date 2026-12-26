@@ -16,6 +16,7 @@ import tarfile
 import tempfile
 import uuid
 
+import fix_iommu_oas
 from image_common import FAT_START, ROOT_START, MIB, regular, run, sha_file, make_mbr, legacy_blob, sparse_copy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,6 +57,9 @@ def extract_boot(tar, members, dest):
     for option in ['CONFIG_ARCH_ROCKCHIP=y', 'CONFIG_ARCH_MULTI_V7=y']:
         if option not in config:
             raise ValueError('Kernel configuration lacks ' + option)
+    if release == '7.3.4+deb13-armmp' and sha_file(dest / 'zImage') == fix_iommu_oas.ORIGINAL:
+        (dest / 'zImage').write_bytes(fix_iommu_oas.patch(kernel))
+        print('Applied the ARM32 IOMMU output address width fix to the boot kernel')
     return release
 
 

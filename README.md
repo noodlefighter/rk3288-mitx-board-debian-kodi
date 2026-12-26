@@ -126,6 +126,8 @@ root= 使用本次随机 MBR disk ID 派生的 **PARTUUID-02**，同时写入 bo
 
 现代 ramdisk 按四字节补齐，厂商 boot 页为 16 KiB；若 kernel+initramfs 超过 32 MiB，打包器会拒绝 dual 模式，需核对早期模块或改用 mainline 路径。独立 U-Boot 的 RAM 加载范围为 kernel 0x02000000（最大 32 MiB）、initrd 0x08000000（最大 96 MiB）、DTB 0x0f000000（最大 4 MiB），脚本检查区域尺寸。原机 U-Boot 会自行重定位厂商镜像，实际地址以上板日志为准。
 
+打包 Debian `7.3.4-1~bpo13+1` armmp 时，[IOMMU 修复脚本](scripts/fix_iommu_oas.py) 仅对匹配原始 SHA-256 的 zImage 生效。Panfrost 提交 40 位输出地址宽度时，`arm_lpae_map_pages` 会在 32 位 ARM 上跳过越界移位，保留较窄地址的检查和 UBSAN。打包器将修正版写入 FAT 和厂商引导区。2026-12-26 上板时，仅更新主启动槽及独立内核区后仍能复现警告，统一更新三个启动槽后重启和播放均未再出现。实际选中的槽位尚未单独确认。
+
 ```sh
 python3 scripts/verify-sd.py \
   --manifest output/rk3288-debian-trixie-armhf.img.json
