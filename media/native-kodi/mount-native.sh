@@ -37,6 +37,16 @@ menu=$root/usr/share/kodi/addons/skin.estuary/xml/DialogButtonMenu.xml
 grep -Fq '<onclick>Quit()</onclick>' "$menu"
 sed -i 's|<onclick>Quit()</onclick>|<onclick>System.Exec(/run/kodi-runtime/exit-to-desktop)</onclick>|' "$menu"
 runtime=$root/run/kodi-runtime
+# Give Kodi one path for photos copied from the desktop or into its own HOME.
+pictures=/home/desktop/pictures
+if [[ ! -d "$pictures" ]]; then
+    pictures=$bundle/storage/pictures
+fi
+if [[ -d "$pictures" ]]; then
+    mkdir "$runtime/pictures"
+    mount --bind "$pictures" "$runtime/pictures"
+    mount -o remount,bind,ro "$runtime/pictures"
+fi
 mkfifo -m 0600 "$runtime/desktop-request"
 cat >"$runtime/exit-to-desktop" <<'SH'
 #!/bin/sh

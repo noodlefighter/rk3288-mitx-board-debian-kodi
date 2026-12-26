@@ -1,5 +1,32 @@
 [
   {
+    "id": "screensaver.picture.slideshow",
+    "version": "7.0.7",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/screensaver.picture.slideshow/screensaver.picture.slideshow-7.0.7.zip",
+    "sha256": "d26a52bb824ba3c688c221eee4c48fba10afab42a903f5fefad9d06c1f827029"
+  },
+  {
+    "id": "script.module.exifread",
+    "version": "3.5.1",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/script.module.exifread/script.module.exifread-3.5.1.zip",
+    "sha256": "d622e362d504596fd76565df5d5525d124d8aa86d787d2a8b0f4df2121c21a7c"
+  },
+  {
+    "id": "script.module.iptcinfo3",
+    "version": "2.2.0",
+    "profiles": [
+      "native"
+    ],
+    "url": "https://mirrors.kodi.tv/addons/piers/script.module.iptcinfo3/script.module.iptcinfo3-2.2.0.zip",
+    "sha256": "e116e2156d48eb25cea52c16e95a7a09391df3c3d37dc1f5791a27e55c759812"
+  },
+  {
     "id": "game.controller.3do",
     "version": "1.0.43",
     "profiles": [

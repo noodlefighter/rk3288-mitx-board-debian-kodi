@@ -13,6 +13,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
+NATIVE_SOURCES = HERE.parent / "native-kodi"
 
 
 def download(record, cache):
@@ -71,6 +72,30 @@ def install_addon(record, cache, addons):
         archive.extractall(addons)
 
 
+def configure_picture_slideshow(addons, profile):
+    screensaver = addons / "screensaver.picture.slideshow"
+    settings = profile / "addon_data/screensaver.picture.slideshow/settings.xml"
+    if not settings.exists():
+        tree = ET.Element("settings", version="2")
+        for name, value in {"type": "2", "path": "/run/kodi-runtime/pictures/",
+                            "effect": "1", "random": "false"}.items():
+            ET.SubElement(tree, "setting", id=name).text = value
+        write_xml(settings, tree)
+
+    # Refresh the file list at launch so edits to the SD card are visible after a reboot.
+    gui = screensaver / "lib/gui.py"
+    source = gui.read_text(encoding="utf-8")
+    old = "        self._get_items()\n"
+    if source.count(old) != 1:
+        raise ValueError("Update the Kodi picture slideshow cache refresh for this add-on version")
+    gui.write_text(source.replace(old, "        self._get_items(update=True)\n"), encoding="utf-8")
+
+    service = "service.rk3288.pictures"
+    shutil.copytree(NATIVE_SOURCES / service, addons / service, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("__pycache__"))
+    return service
+
+
 def configure_kodi(stage, profile, cache):
     debian = stage / "usr/share/kodi"
     native = profile == "native"
@@ -112,7 +137,9 @@ def configure_kodi(stage, profile, cache):
     manifest = "system/addon-manifest.xml"
     tree = ET.fromstring(read_original(manifest))
     extra = {record["id"] for record in records}
-    if not native:
+    if native:
+        extra.add(configure_picture_slideshow(addons, settings.parent))
+    else:
         extra.update(path.parent.name for path in addons.glob("game.libretro*/addon.xml"))
         extra.add("peripheral.joystick")
     for addon_id in sorted(extra - {node.text for node in tree.findall("addon")}):
