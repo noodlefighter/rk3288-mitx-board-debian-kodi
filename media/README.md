@@ -12,15 +12,26 @@ Kodi 的资料库、刮削和菜单沿用 Debian 的 Kodi 软件包。外部播�
 
 - `packages.txt` 保存媒体包清单。构建从经过验证的 LXDE USB 修正版 rootfs 模板开始。
 - `build-rootfs.sh` 使用 Debian 签名索引把 Kodi 和 GStreamer 装进镜像根目录，并接收已核对的同 ABI 内核包目录。
-- `finalize-rootfs.sh` 安装同 ABI 的 `build/hevc-kodi/wm8960/snd-soc-wm8960.ko`，生成 initramfs 和 rootfs 清单。
+- `finalize-rootfs.sh` 安装同 ABI 的 WM8960 和 Hantro 模块，生成 initramfs 和 rootfs 清单。H.264 参考帧的查找以缓冲区是否存在为准，允许有效的 DMA 地址为零。
 - 设备树使用 `build-dtb.sh` 和 Linux stable `v7.3.4` 的 include 源，选择 `rk3288-7288mb-media.dtb` 打包。
 - 老版 U-Boot 从 SD 的 raw boot/resource 区启动。更换内核需重新包装 zImage、initramfs、匹配的模块和 DTB。板上 eMMC 在镜像设备树中禁用。
 
 ## 实机检查
 
+2026-12-26 在板上复测 H.264 1080p23.976。更新 Hantro 模块并重启后，Kodi 自带 FFmpeg 的独立硬解测试中，135 帧亮度数据全部与软件解码一致。Kodi 从 SMB 播放同一片源，跳到约 47 秒时抽取的 13 个硬解缓冲区也全部匹配。可用 `modinfo -n hantro_vpu` 确认模块来自 `/lib/modules/$(uname -r)/updates/`。
+
 查看 `media-ctl -p`、`v4l2-ctl --list-devices` 和 `gst-inspect-1.0 v4l2slh265dec`。对于 1080p30 8-bit HEVC，实际播放时核对 `/proc/interrupts` 中 `ff9c0000.video-codec` 的中断增长和显示帧率，并检查内核中的 IOMMU fault、解码超时。Kodi 点播同一文件时确认它启动了预期的外部播放器并产生同样的硬解中断。使用 [上次的样片](../hardware-tests/video-20261221-134127.MVy4KN/h265.mp4)。
 
 [Kodi 外部播放器文档](https://kodi.wiki/view/External_players) · [GStreamer HEVC 解码器](https://gstreamer.freedesktop.org/documentation/v4l2codecs/v4l2slh265dec.html)
+
+## Hantro 模块
+
+在仓库根目录执行以下命令，再运行 `media/finalize-rootfs.sh`。需要对应内核的 Debian armmp 头文件、`Module.symvers`、可在构建机运行的 Kbuild 工具和 ARM 交叉编译器。
+
+```sh
+media/hantro/build.sh /path/to/linux-7.3.4/drivers/media/platform/verisilicon \
+  /path/to/linux-headers-7.3.4+deb13-armmp build/hevc-kodi/hantro
+```
 
 ## Main10 镜像
 

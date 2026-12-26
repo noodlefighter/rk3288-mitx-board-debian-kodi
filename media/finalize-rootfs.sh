@@ -18,11 +18,14 @@ case ${1:-} in
 esac
 stage=$build/rootfs
 module=$build/wm8960/snd-soc-wm8960.ko
+hantro=$build/hantro/hantro-vpu.ko
 [[ -f "$build/apt-complete" && -f "$build/kernel-complete" ]]
 [[ $(modinfo -F vermagic "$module") == "$kernel "* ]]
+[[ $(modinfo -F vermagic "$hantro") == "$kernel "* ]]
 out=$build/rootfs-$profile.tar
 [[ ! -e "$out" ]]
 install -D -m 0644 "$module" "$stage/usr/lib/modules/$kernel/updates/snd-soc-wm8960.ko"
+install -m 0644 "$hantro" "$stage/usr/lib/modules/$kernel/updates/hantro-vpu.ko"
 install -D -m 0644 "$project/audio/rootfs-overlay/etc/asound.conf" "$stage/etc/asound.conf"
 overlay=$project/media/rootfs-overlay
 install -m 0755 "$overlay/usr/local/bin/rk3288-video-player" "$stage/usr/local/bin/"
@@ -46,6 +49,7 @@ printf '{"kernel_release":"%s","source_tag":"v%s","module_sha256":"%s"}\n' \
 cp "$stage/etc/initramfs-tools/modules" "$metadata/early-modules.txt"
 install -m 0644 "$stage/usr/lib/modules/$kernel/config" "$stage/boot/config-$kernel"
 chroot "$stage" depmod "$kernel"
+grep -q '^updates/hantro-vpu.ko:' "$stage/usr/lib/modules/$kernel/modules.dep"
 if [[ -f "$stage/boot/initrd.img-$kernel" ]]; then
     chroot "$stage" update-initramfs -u -k "$kernel"
 else

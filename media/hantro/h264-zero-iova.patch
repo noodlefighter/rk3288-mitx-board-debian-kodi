@@ -1,0 +1,70 @@
+--- a/hantro.h
++++ b/hantro.h
+@@ -466,6 +466,7 @@
+ }
+ 
+ void *hantro_get_ctrl(struct hantro_ctx *ctx, u32 id);
++struct vb2_buffer *hantro_find_ref(struct hantro_ctx *ctx, u64 ts);
+ dma_addr_t hantro_get_ref(struct hantro_ctx *ctx, u64 ts);
+ 
+ static inline struct vb2_v4l2_buffer *
+--- a/hantro_drv.c
++++ b/hantro_drv.c
+@@ -44,12 +44,17 @@
+ 	return ctrl ? ctrl->p_cur.p : NULL;
+ }
+ 
++struct vb2_buffer *hantro_find_ref(struct hantro_ctx *ctx, u64 ts)
++{
++	struct vb2_queue *q = v4l2_m2m_get_dst_vq(ctx->fh.m2m_ctx);
++
++	return vb2_find_buffer(q, ts);
++}
++
+ dma_addr_t hantro_get_ref(struct hantro_ctx *ctx, u64 ts)
+ {
+-	struct vb2_queue *q = v4l2_m2m_get_dst_vq(ctx->fh.m2m_ctx);
+-	struct vb2_buffer *buf;
+-
+-	buf = vb2_find_buffer(q, ts);
++	struct vb2_buffer *buf = hantro_find_ref(ctx, ts);
++
+ 	if (!buf)
+ 		return 0;
+ 	return hantro_get_dec_buf_addr(ctx, buf);
+--- a/hantro_h264.c
++++ b/hantro_h264.c
+@@ -357,25 +357,18 @@
+ 				   unsigned int dpb_idx)
+ {
+ 	struct v4l2_h264_dpb_entry *dpb = ctx->h264_dec.dpb;
+-	dma_addr_t dma_addr = 0;
++	struct vb2_buffer *buf = NULL;
++	dma_addr_t dma_addr;
+ 	s32 cur_poc = ctx->h264_dec.cur_poc;
+ 	u32 flags;
+ 
+ 	if (dpb[dpb_idx].flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE)
+-		dma_addr = hantro_get_ref(ctx, dpb[dpb_idx].reference_ts);
+-
+-	if (!dma_addr) {
+-		struct vb2_v4l2_buffer *dst_buf;
+-		struct vb2_buffer *buf;
+-
+-		/*
+-		 * If a DPB entry is unused or invalid, address of current
+-		 * destination buffer is returned.
+-		 */
+-		dst_buf = hantro_get_dst_buf(ctx);
+-		buf = &dst_buf->vb2_buf;
+-		dma_addr = hantro_get_dec_buf_addr(ctx, buf);
+-	}
++		buf = hantro_find_ref(ctx, dpb[dpb_idx].reference_ts);
++
++	/* A valid reference can be mapped at IOVA zero on Rockchip. */
++	if (!buf)
++		buf = &hantro_get_dst_buf(ctx)->vb2_buf;
++	dma_addr = hantro_get_dec_buf_addr(ctx, buf);
+ 
+ 	flags = dpb[dpb_idx].flags & V4L2_H264_DPB_ENTRY_FLAG_FIELD ? 0x2 : 0;
+ 	flags |= abs(dpb[dpb_idx].top_field_order_cnt - cur_poc) <

@@ -38,6 +38,6 @@ scripts/build-dtb.sh cache/linux-dt-v7.3.4 build/hevc-kodi/dtb
 python3 scripts/prepare-bootloader.py --from-rescue /path/to/sd-rescue
 ~~~
 
-原镜像使用 Linux `7.3.4+deb13-armmp`。重建基础媒体 rootfs 仍需要 [媒体构建说明](../README.md)中的同 ABI 内核包、WM8960 模块和 Main10 组件。构建时下载的插件 ZIP 按清单校验 SHA-256，可缓存在 `cache/kodi-addons/`。Debian 包通过 APT 签名索引校验，可使用原有的 `scripts/apt-relay.py`。输出 `.img`、`.img.zst`、哈希及校验清单位于 `output/`。现有输出路径需要用新名称构建下一版。
+原镜像使用 Linux `7.3.4+deb13-armmp`。重建基础媒体 rootfs 需要 [媒体构建说明](../README.md)中的同 ABI 内核包、WM8960 和 Hantro 模块及 Main10 组件。要包含 H.264 花屏和音频回环修复，请先重新生成基础 rootfs，再构建中文镜像。构建时下载的插件 ZIP 按清单校验 SHA-256，可缓存在 `cache/kodi-addons/`。Debian 包通过 APT 签名索引校验，可使用原有的 `scripts/apt-relay.py`。输出 `.img`、`.img.zst`、哈希及校验清单位于 `output/`。现有输出路径需要用新名称构建下一版。
 
 更新插件时核对官方索引、目标 Kodi 版本、架构、依赖和实际加载结果，再更新锁清单对应条目。保持固定版本和 SHA-256。直启版通过只读 overlay 叠加中文字体和插件，底层 `SYSTEM` 保持可独立校验。为每个版本检验新 profile 首次启动语言和插件启用状态，再对板上 HDMI、手柄和本地游戏做实机测试。
