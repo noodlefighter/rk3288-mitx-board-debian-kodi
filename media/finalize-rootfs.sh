@@ -23,6 +23,7 @@ module=$build/wm8960/snd-soc-wm8960.ko
 out=$build/rootfs-$profile.tar
 [[ ! -e "$out" ]]
 install -D -m 0644 "$module" "$stage/usr/lib/modules/$kernel/updates/snd-soc-wm8960.ko"
+install -D -m 0644 "$project/audio/rootfs-overlay/etc/asound.conf" "$stage/etc/asound.conf"
 overlay=$project/media/rootfs-overlay
 install -m 0755 "$overlay/usr/local/bin/rk3288-video-player" "$stage/usr/local/bin/"
 install -D -m 0644 "$overlay/home/desktop/.kodi/userdata/playercorefactory.xml" \
