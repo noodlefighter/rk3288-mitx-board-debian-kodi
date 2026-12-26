@@ -1,8 +1,8 @@
 # RK3288 Debian SD 镜像构建工具
 
-[简体中文 Kodi 镜像](media/zh-cn/README.md)提供开机直进 Kodi 22 和 LXDE 桌面上的 Kodi 21 两个版本。构建、打包、压缩和检查均可从本仓库执行。以下记录早期 Debian 移植和硬件验收，`hardware-tests/` 是原工作区的实机档案。
+[简体中文 Kodi 镜像](media/zh-cn/README.md)提供开机直进 Kodi 22 和 LXDE 桌面上的 Kodi 21 两个版本。直启版在图片目录有照片时自动播放幻灯片。[板卡概况](docs/overview/rk3288-overview.html)收录了板卡照片、串口记录和早期实机验收，可离线阅读。以下记录早期 Debian 移植和硬件验收，`hardware-tests/` 是原工作区的实机档案。
 
-> **最新：LXDE 桌面镜像已生成并实际上板。** 通过 UART + 网口进入 RAM 维护环境，完成 SD 前 4 GiB 备份、覆写、O_DIRECT 完整回读和重启；普通用户 desktop 自动登录，1024×600 桌面与应用、WM8960 录放复测通过。当前 DHCP 192.168.201.123/24。详见 [桌面说明](desktop/README.md) 与 [RAM 更新流程](ram-updater/README.md)。
+> **2026-12-20 LXDE 桌面镜像上板记录。** 通过 UART + 网口进入 RAM 维护环境，完成 SD 前 4 GiB 备份、覆写、O_DIRECT 完整回读和重启；普通用户 desktop 自动登录，1024×600 桌面与应用、WM8960 录放复测通过。详见 [桌面说明](desktop/README.md) 与 [RAM 更新流程](ram-updater/README.md)。
 
 > **已生成电脑端校验通过的最小实验镜像：** `rk3288-debian-trixie-armhf.img`，4 GiB，内核 `6.12.122+deb13-armmp`。压缩副本为约 202.7 MiB。本次版本显式开启实验 UART root 自动登录，eMMC 在 DT 中禁用。2026-12-20 用户写卡后已通过原机 SD Update 路径启动现代内核；串口、SD 根系统和双向千兆网络已验证。用户已确认 HDMI 文字出图；四个 USB-A 插口均已只读验证（Hub 自动休眠后的热插拔仍待复核），下层 VBUS 修正包含在 hwtest-v2 镜像。网口重接网线并续租 DHCP 后已恢复，双向各十秒 TCP 复测通过，详情见 `hardware-tests/README.md`；原始最小镜像保留不变。清单见 `output/`，精确范围见 `STATUS.json`。
 

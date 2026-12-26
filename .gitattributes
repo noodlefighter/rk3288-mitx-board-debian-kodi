@@ -1,1 +1,2 @@
 *.patch whitespace=-blank-at-eol,-space-before-tab
+docs/overview/rk3288-overview.html -diff -text
